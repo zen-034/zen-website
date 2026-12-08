@@ -1,192 +1,289 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zen AI Studio - Create. Innovate. Build.</title>
-  <meta name="description" content="Zen AI Studio is a creative digital technology studio in Afghanistan building websites, UI/UX and AI experiences for clients worldwide.">
+  <meta name="description" content="تیم ZEN — معرفی ایجنت‌های هوش مصنوعی در اینستاگرام، تدوین ویدیو و طراحی وب‌سایت. اعضای تیم، نمونه‌کارها و تعرفه‌ها.">
+  <meta name="theme-color" content="#0A291E">
+  <title>Zen AI Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A291E'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%237FC7A1'/%3E%3C/svg%3E">
+  <script>
+    try {
+      if (localStorage.getItem("zen_site_lang") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">پرش به محتوا</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="navbar-wrapper">
-    <nav class="navbar">
-      <a href="#home" class="logo"><span class="logo-dot"></span> Zen AI Studio</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" data-i18n="n1">Home</a></li>
-        <li><a href="#about" data-i18n="n2">About</a></li>
-        <li><a href="#services" data-i18n="n3">Services</a></li>
-        <li><a href="#case-studies" data-i18n="n4">Work</a></li>
-        <li><a href="#team" data-i18n="n6">Team</a></li>
-        <li><a href="#contact" data-i18n="n7">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">فارسی</button>
-        <a href="#contact" class="btn btn-primary btn-sm" data-i18n="nc">Book a Call</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+  <!-- ============ Header ============ -->
+  <div class="header-wrap" id="header-wrap">
+    <header class="header">
+      <a href="#top" class="brand" aria-label="Zen AI Studio">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-text">Zen<span>AI Studio</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#services" data-i18n="navServices">خدمات</a>
+        <a href="#team" data-i18n="navTeam">تیم ما</a>
+        <a href="#work" data-i18n="navWork">نمونه‌کارها</a>
+        <a href="#process" data-i18n="navProcess">روند کار</a>
+        <a href="#pricing" data-i18n="navPricing">تعرفه‌ها</a>
+        <a href="#contact" data-i18n="navContact">تماس</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" id="lang-toggle" type="button">EN</button>
+        <a href="#contact" class="btn btn-mint btn-sm header-cta" data-i18n="headerCta">سفارش پروژه</a>
+        <button class="menu-btn" id="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
       </div>
-    </nav>
-  </header>
-
-  <section id="home" class="hero">
-    <div class="badge"><span class="badge-dot"></span><span data-i18n="hb">Professional web development studio</span></div>
-    <h1 data-i18n="h1">Front-End and Back-End Web Development</h1>
-    <p class="subtitle" data-i18n="hs">We design and build fast, responsive websites and the reliable server-side systems behind them. From clean interfaces to secure APIs and databases, we deliver complete web products.</p>
-    <div class="hero-buttons">
-      <a href="#case-studies" class="btn btn-white" data-i18n="hb1">View Projects</a>
-      <a href="#services" class="btn btn-black" data-i18n="hb2">Our Services</a>
-    </div>
-    <div class="hero-gallery">
-      <div class="video-card side"><img src="images/backend.svg" alt="Back-end architecture diagram" width="1200" height="675" decoding="async"></div>
-      <div class="video-card phone-highlight"><img src="images/code-editor.svg" alt="Code editor showing a server API" width="1200" height="675" decoding="async"></div>
-      <div class="video-card side"><img src="images/web-design.svg" alt="Website interface design" width="1200" height="675" decoding="async"></div>
-    </div>
-  </section>
-
-  <section class="partners">
-    <p class="section-label">Zen AI Studio</p>
-    <div class="partners-list">
-      <span>UI/UX</span>
-      <span>Front-End</span>
-      <span>Back-End</span>
-      <span>Full-Stack</span>
-      <span>Website Optimization</span>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section container">
-    <div class="about-grid reveal">
-      <div>
-        <div class="badge badge-outline"><span class="badge-dot"></span><span data-i18n="n2">About</span></div>
-        <h2 data-i18n="ah">A small studio with a large view of what the web can do</h2>
-        <p class="lead" data-i18n="a1">Zen AI Studio is a creative digital technology studio based in Afghanistan, working with clients around the world. We combine design, programming and artificial intelligence in one team, so an idea never gets lost between the designer and the developer.</p>
-        <p data-i18n="a2">We design interfaces, build and maintain websites and web applications, and add AI where it saves people real time. Distance is not a constraint for us: our clients brief us online, review work online, and get the same attention as if we shared an office.</p>
-        <p class="slogan">Create. Innovate. Build.</p>
-      </div>
-      <div class="vm">
-        <div class="card"><h3 data-i18n="vt">Vision</h3><p data-i18n="vp">To be the studio people trust when they want technology that feels thoughtful, fast and human, built from Afghanistan for the world.</p></div>
-        <div class="card"><h3 data-i18n="mt">Mission</h3><p data-i18n="mp">To turn ideas into polished, working digital products, with clear communication and honest timelines from the first message to launch.</p></div>
-      </div>
-    </div>
-    <div class="grid-3 pillars reveal">
-      <div class="card"><h3 data-i18n="p1t">Create</h3><p data-i18n="p1">Every project starts with listening. We research your audience and shape a visual identity that is specific to you, not a template.</p></div>
-      <div class="card"><h3 data-i18n="p2t">Innovate</h3><p data-i18n="p2">We test new tools, including AI, and use them only when they make the result better, faster or easier to maintain.</p></div>
-      <div class="card"><h3 data-i18n="p3t">Build</h3><p data-i18n="p3">Clean code, responsive layouts and fast load times. We ship work that holds up on a phone, a tablet and a laptop.</p></div>
-    </div>
-    <div class="why reveal">
-      <h3 data-i18n="wh">Why clients choose us</h3>
-      <ul>
-        <li><strong data-i18n="w1t">Design and code under one roof.</strong> <span data-i18n="w1">What is designed is what gets built.</span></li>
-        <li><strong data-i18n="w2t">Bilingual by default.</strong> <span data-i18n="w2">English and Persian, with correct RTL and LTR layouts.</span></li>
-        <li><strong data-i18n="w3t">Direct communication.</strong> <span data-i18n="w3">You talk to the people doing the work, on WhatsApp or email.</span></li>
-        <li><strong data-i18n="w4t">Built for performance.</strong> <span data-i18n="w4">Lightweight pages that load quickly on any connection.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- SHOWCASE: lightweight looping visuals (no heavy files) -->
-  <section id="showcase" class="section container">
-    <div class="section-header reveal">
-      <div class="badge badge-outline"><span class="badge-dot"></span><span data-i18n="sb">Craft in motion</span></div>
-      <h2 data-i18n="sh">Design, code and AI, working together</h2>
-    </div>
-    <div class="grid-3 reveal">
-      <figure class="panel">
-        <div class="panel-view code" dir="ltr"><div class="dots"><i></i><i></i><i></i></div><pre id="codeOut" aria-hidden="true"></pre></div>
-        <figcaption data-i18n="c1">Clean, fast front-end code</figcaption>
-      </figure>
-      <figure class="panel">
-        <div class="panel-view ui" aria-hidden="true"><div class="u-bar"></div><div class="u-hero"></div><div class="u-row"><b></b><b></b><b></b></div><div class="u-btn"></div><svg class="u-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg></div>
-        <figcaption data-i18n="c2">UI/UX designed before it is built</figcaption>
-      </figure>
-      <figure class="panel">
-        <div class="panel-view ai"><canvas id="aiCanvas" aria-hidden="true"></canvas></div>
-        <figcaption data-i18n="c3">AI woven into real workflows</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="services" class="section container">
-    <div class="section-header reveal">
-      <div class="badge badge-outline"><span class="badge-dot"></span><span data-i18n="n3">Services</span></div>
-      <h2 data-i18n="sv">Web development services, end to end</h2>
-      <p data-i18n="svp">Strategy, design, code and optimization from one focused team.</p>
-    </div>
-    <div class="grid-3 reveal">
-      <div class="service-card"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><h3 data-i18n="s1t">Front-End Development</h3><p data-i18n="s1">Fast, accessible interfaces built with modern HTML, CSS and JavaScript.</p></div>
-      <div class="service-card"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg><h3 data-i18n="s2t">Back-End Development</h3><p data-i18n="s2">Secure APIs, databases and server logic that scale with your product.</p></div>
-      <div class="service-card"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><h3 data-i18n="s3t">Full-Stack Development</h3><p data-i18n="s3">One team from interface to infrastructure, delivering complete web applications.</p></div>
-      <div class="service-card"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><h3 data-i18n="s4t">Responsive Web Design</h3><p data-i18n="s4">Layouts that work equally well on phones, tablets and desktops.</p></div>
-      <div class="service-card"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><h3 data-i18n="s5t">UI/UX Design</h3><p data-i18n="s5">Clear, usable interfaces designed around how people actually work.</p></div>
-      <div class="service-card"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1116 0M12 17l4-5"/></svg><h3 data-i18n="s6t">Website Optimization</h3><p data-i18n="s6">Speed, SEO and performance tuning for faster pages and better rankings.</p></div>
-    </div>
-  </section>
-
-  <section id="case-studies" class="section container">
-    <div class="section-header reveal">
-      <div class="badge badge-outline"><span class="badge-dot"></span><span data-i18n="n4">Projects</span></div>
-      <h2 data-i18n="cs">Projects built to perform</h2>
-      <p data-i18n="csp">Examples of the interfaces, systems and applications we deliver.</p>
-    </div>
-    <div class="case-list">
-      <article class="case-card" role="img" aria-label="Responsive Business Website" style="background-image: url('images/web-design.svg');">
-        <div class="case-overlay"><span class="tag">Front-End</span><h3>Responsive Business Website</h3><p data-i18n="k1">Fast, accessible pages with clean components, smooth interactions and a consistent design system.</p></div>
-      </article>
-      <article class="case-card" role="img" aria-label="API and Data Platform" style="background-image: url('images/backend.svg');">
-        <div class="case-overlay"><span class="tag">Back-End</span><h3>API and Data Platform</h3><p data-i18n="k2">Secure REST APIs, authentication and database design built to handle growth.</p></div>
-      </article>
-      <article class="case-card" role="img" aria-label="Web Application" style="background-image: url('images/code-editor.svg');">
-        <div class="case-overlay"><span class="tag">Full-Stack</span><h3>Web Application</h3><p data-i18n="k3">Complete applications from code editor to deployment, with testing and performance in mind.</p></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="team" class="section container">
-    <div class="section-header reveal">
-      <div class="badge badge-outline"><span class="badge-dot"></span><span data-i18n="n6">Team</span></div>
-      <h2 data-i18n="tm">Meet the Team</h2>
-      <p data-i18n="tmp">The developers and designers behind your project</p>
-    </div>
-    <div class="grid-3 grid-4">
-      <div class="team-card"><img loading="lazy" src="https://framerusercontent.com/images/R0icmZhzMdosRa63FZmQcvcNWw.png" alt="Samantha Thomson"><div class="team-info"><h4>Samantha Thomson</h4><p data-i18n="r1">Founder and Lead Developer</p></div></div>
-      <div class="team-card"><img loading="lazy" src="https://framerusercontent.com/images/Xo30g9VhV6f4mjA2Pv7hjP8VE.png" alt="Olivia Carter"><div class="team-info"><h4>Olivia Carter</h4><p data-i18n="r2">Front-End Developer</p></div></div>
-      <div class="team-card"><img loading="lazy" src="https://framerusercontent.com/images/pvLdhtlI3s69VpRW6F5Mmt3VIE.png" alt="Sara Bennett"><div class="team-info"><h4>Sara Bennett</h4><p data-i18n="r3">Back-End Developer</p></div></div>
-      <div class="team-card"><img loading="lazy" src="images/avatar.svg" alt="Team Member"><div class="team-info"><h4>Team Member</h4><p data-i18n="r4">UI/UX Designer</p></div></div>
-    </div>
-  </section>
-
-  <section id="contact" class="section container">
-    <div class="section-header reveal">
-      <div class="badge badge-outline"><span class="badge-dot"></span><span data-i18n="n7">Contact</span></div>
-      <h2 data-i18n="ct">Tell us what you want to build</h2>
-      <p data-i18n="ctp">Send a message on WhatsApp or email, or follow our work on Instagram.</p>
-    </div>
-    <form class="contact-form reveal" id="contactForm" novalidate>
-      <input id="cName" type="text" data-i18n-ph="fn" placeholder="Your name" autocomplete="name">
-      <textarea id="cMsg" rows="4" data-i18n-ph="fm" placeholder="Tell us about your project"></textarea>
-      <div class="contact-actions">
-        <button type="button" class="btn btn-primary" id="sendWa">WhatsApp</button>
-        <button type="button" class="btn btn-outline" id="sendMail">Email</button>
-        <a class="btn btn-outline" id="igLink" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </form>
-  </section>
-
-  <div class="social-links container reveal" id="social">
-    <a class="soc" id="socMail" target="_blank" rel="noopener" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span></a>
-    <a class="soc" id="socIg" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span></a>
-    <a class="soc" id="socWa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg><span>WhatsApp</span></a>
-    <a class="soc" id="socGh" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span></a>
+    </header>
   </div>
 
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow g1"></div>
+        <div class="hero-glow g2"></div>
+        <div class="hero-lines"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="heroEyebrow">استودیوی خلاق هوش مصنوعی</span></span>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-sub" id="hero-subtitle"></p>
+
+          <div class="hero-cta">
+            <a href="#work" class="btn btn-cream btn-lg">
+              <span data-i18n="heroBtnWork">مشاهده نمونه‌کارها</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+            </a>
+            <a href="#pricing" class="btn btn-ghost btn-lg" data-i18n="heroBtnPricing">تعرفه‌ها و پکیج‌ها</a>
+          </div>
+
+          <dl class="hero-stats" id="hero-stats"></dl>
+        </div>
+
+        <div class="hero-visual" id="hero-visual" aria-hidden="true">
+          <div class="mock-browser layer" data-depth="0.4">
+            <div class="mock-browser-bar"><i></i><i></i><i></i><span>zen-studio.com</span></div>
+            <div class="mock-browser-body">
+              <div class="sk sk-nav"></div>
+              <div class="sk sk-title"></div>
+              <div class="sk sk-line"></div>
+              <div class="sk sk-line short"></div>
+              <div class="sk-row"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+            </div>
+          </div>
+
+          <div class="mock-phone phone-a layer" data-depth="1" data-team="agents">
+            <div class="phone-screen">
+              <div class="phone-story"><i></i><i></i><i></i></div>
+              <div class="phone-center"><span class="phone-icon">✦</span><b>AI Agents</b></div>
+              <div class="phone-caption"><span class="phone-chip">Reel</span><span data-i18n="phoneAgents">معرفی ایجنت جدید</span></div>
+            </div>
+          </div>
+
+          <div class="mock-phone phone-b layer" data-depth="0.7" data-team="editors">
+            <div class="phone-screen">
+              <div class="phone-story"><i></i><i></i><i></i></div>
+              <div class="phone-center"><span class="phone-icon">▶</span><b>Video Edit</b></div>
+              <div class="phone-caption"><span class="phone-chip">45s</span><span data-i18n="phoneEditors">تدوین با ریتم سریع</span></div>
+            </div>
+          </div>
+
+          <div class="float-chip chip-1 layer" data-depth="1.3"><i>✦</i> AI Agents</div>
+          <div class="float-chip chip-2 layer" data-depth="1.1"><i>◐</i> Color Grading</div>
+          <div class="float-chip chip-3 layer" data-depth="1.5"><i>&lt;/&gt;</i> Web Dev</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>AI Agents</span><i>✦</i><span>Instagram Reels</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Motion Graphics</span><i>✦</i><span>Color Grading</span><i>✦</i><span>Web Design</span><i>✦</i><span>Development</span><i>✦</i></div>
+        <div class="marquee-group"><span>AI Agents</span><i>✦</i><span>Instagram Reels</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Motion Graphics</span><i>✦</i><span>Color Grading</span><i>✦</i><span>Web Design</span><i>✦</i><span>Development</span><i>✦</i></div>
+      </div>
+    </div>
+
+    <!-- ============ Services (bento) ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="servicesEyebrow">خدمات ما</span></span>
+          <h2 data-i18n="servicesHeading">سه تیم تخصصی، یک استودیو</h2>
+          <p data-i18n="servicesDesc">از معرفی جدیدترین ایجنت‌های هوش مصنوعی تا تدوین ریلز و ساخت وب‌سایت؛ هر کاری که برای دیده‌شدن برند شما لازم است، زیر یک سقف.</p>
+        </div>
+
+        <div class="bento" id="services-bento"></div>
+      </div>
+    </section>
+
+    <!-- ============ Team (tabs) ============ -->
+    <section class="section section-alt" id="team">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="teamEyebrow">تیم ما</span></span>
+          <h2 data-i18n="teamHeading">آدم‌هایی که پشت هر پروژه هستند</h2>
+        </div>
+
+        <div class="tabs" id="team-tabs" role="tablist" aria-label="Teams"></div>
+        <div class="team-panels" id="team-panels"></div>
+      </div>
+    </section>
+
+    <!-- ============ Work ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="workEyebrow">نمونه‌کارها</span></span>
+            <h2 data-i18n="workHeading">کارهایی که ساخته‌ایم</h2>
+          </div>
+          <div class="chips" id="work-filters" role="group" aria-label="Filter"></div>
+        </div>
+
+        <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ Process ============ -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="processEyebrow">روند همکاری</span></span>
+          <h2 data-i18n="processHeading">از ایده تا تحویل، در چهار قدم</h2>
+          <p data-i18n="processDesc">هر پروژه با یک گفتگوی کوتاه شروع می‌شود و تا تحویل نهایی، در هر مرحله در جریان کار هستید.</p>
+        </div>
+
+        <ol class="timeline" id="process-list"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Pricing ============ -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="pricingEyebrow">تعرفه‌ها</span></span>
+          <h2 class="pricing-heading">
+            <span data-i18n="pricingHeading">پکیج مناسب خود را انتخاب کنید</span>
+            <span class="muted" data-i18n="pricingSubheading">پلنی که همراه کسب‌وکار شما رشد می‌کند</span>
+          </h2>
+          <ul class="highlights" id="pricing-highlights"></ul>
+        </div>
+
+        <div class="pricing-grid" id="pricing-grid"></div>
+        <p class="pricing-note" data-i18n="pricingNote">قیمت نهایی بسته به جزئیات هر پروژه مشخص می‌شود. برای استعلام دقیق یا ثبت سفارش با ما در تماس باشید.</p>
+      </div>
+    </section>
+
+    <!-- ============ CTA banner ============ -->
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <h2 data-i18n="ctaHeading">پروژه بعدی‌تان را با هم بسازیم</h2>
+            <p data-i18n="ctaDesc">ریلز، موشن یا وب‌سایت؛ ایده‌تان را بگویید تا بهترین مسیر و قیمت را پیشنهاد بدهیم.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#contact" class="btn btn-dark btn-lg" data-i18n="ctaBtn">شروع گفتگو</a>
+            <a href="#" class="btn btn-dark-ghost btn-lg" id="cta-instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="contactEyebrow">ارتباط با ما</span></span>
+          <h2 data-i18n="contactHeading">سفارش پروژه و همکاری با تیم ZEN</h2>
+          <p data-i18n="contactDesc">برای سفارش پروژه، استعلام قیمت یا همکاری پیام بفرستید، یا ما را در اینستاگرام دنبال کنید.</p>
+          <div class="contact-links" id="contact-links"></div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="contact-name" data-i18n="nameLabel">نام شما</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="contact-plan" data-i18n="planLabelField">پکیج یا خدمت</label>
+            <select id="contact-plan" name="plan"></select>
+          </div>
+          <div class="field">
+            <label for="contact-message" data-i18n="messageLabel">پیام شما</label>
+            <textarea id="contact-message" name="message" maxlength="2000" rows="5" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-mint btn-lg" id="send-whatsapp-btn" type="button">
+              <span data-i18n="sendWhatsapp">ارسال در واتس‌اپ</span>
+            </button>
+            <button class="btn btn-ghost btn-lg" id="send-email-btn" type="button">
+              <span data-i18n="sendEmail">ارسال با ایمیل</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
   <footer class="footer">
-    <p>© 2026 Zen AI Studio / Zen Developer Team. <span data-i18n="rights">All rights reserved.</span></p>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true"><span></span></span>
+            <span class="brand-text">Zen<span>AI Studio</span></span>
+          </a>
+          <p data-i18n="footerTagline">ایجنت‌های هوش مصنوعی، تدوین ویدیو و طراحی وب — در یک تیم.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#services" data-i18n="navServices">خدمات</a>
+          <a href="#team" data-i18n="navTeam">تیم ما</a>
+          <a href="#work" data-i18n="navWork">نمونه‌کارها</a>
+          <a href="#pricing" data-i18n="navPricing">تعرفه‌ها</a>
+          <a href="#contact" data-i18n="navContact">تماس</a>
+        </nav>
+        <div class="footer-social" id="footer-social"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="footer-year">2026</span> Zen AI Studio. <span data-i18n="footerRights">تمامی حقوق محفوظ است.</span></p>
+        <a href="#top" class="footer-top-link" data-i18n="backToTop">بازگشت به بالا ↑</a>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">ZEN</div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- ============ Video modal ============ -->
+  <div class="modal-backdrop" id="video-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="modal-header">
+        <h3 id="video-modal-title"></h3>
+        <button class="modal-close" id="close-video-modal" type="button" aria-label="بستن">✕</button>
+      </div>
+      <div class="video-wrapper" id="video-container"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
