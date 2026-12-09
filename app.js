@@ -9,6 +9,12 @@
   const FOCUSABLE =
     'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, video, [tabindex]:not([tabindex="-1"])';
 
+  const LANGS = {
+    fa: { htmlLang: "fa-AF", dir: "rtl", locale: "fa-AF" },
+    ps: { htmlLang: "ps", dir: "rtl", locale: "ps-AF" },
+    en: { htmlLang: "en", dir: "ltr", locale: "en-US" }
+  };
+
   let currentLang = getSavedLang();
   let activeTeam = (data.teams && data.teams[0] && data.teams[0].id) || "";
   let workFilter = "all";
@@ -16,13 +22,14 @@
   let lastFocusedEl = null;
   let toastTimer = null;
   let revealObserver = null;
+  const pointer = { active: false, x: 0, y: 0 };
+  const ambientState = { shift: 0, px: 0, py: 0 };
 
   /* ------------------------------------------------------------------
      Text
      ------------------------------------------------------------------ */
   const I18N = {
     fa: {
-      langBtn: "EN",
       skipLink: "پرش به محتوا",
       navServices: "خدمات",
       navTeam: "تیم ما",
@@ -36,23 +43,21 @@
       heroEyebrow: "استودیوی خلاق هوش مصنوعی",
       heroBtnWork: "مشاهده نمونه‌کارها",
       heroBtnPricing: "تعرفه‌ها و پکیج‌ها",
-      phoneAgents: "معرفی ایجنت جدید",
       phoneEditors: "تدوین با ریتم سریع",
       statTeams: "تیم تخصصی",
       statMembers: "عضو تیم",
       statProjects: "نمونه‌کار",
       statPlans: "پکیج",
       servicesEyebrow: "خدمات ما",
-      servicesHeading: "سه تیم تخصصی، یک استودیو",
+      servicesHeading: "دو تیم تخصصی، یک استودیو",
       servicesDesc:
-        "از معرفی جدیدترین ایجنت‌های هوش مصنوعی تا تدوین ریلز و ساخت وب‌سایت؛ هر کاری که برای دیده‌شدن برند شما لازم است، زیر یک سقف.",
+        "از تدوین ریلز و موشن‌گرافیک تا طراحی و ساخت وب‌سایت؛ هر کاری که برای دیده‌شدن برند شما لازم است، زیر یک سقف.",
       tileLink: "آشنایی با تیم",
       ctaTileTitle: "پروژه‌ای در ذهن دارید؟",
-      ctaTileText: "بگویید چه می‌خواهید؛ بهترین ترکیب از سه تیم را برایتان پیشنهاد می‌دهیم.",
+      ctaTileText: "بگویید چه می‌خواهید؛ بهترین ترکیب از تیم‌های ما را برایتان پیشنهاد می‌دهیم.",
       ctaTileBtn: "شروع گفتگو",
       teamEyebrow: "تیم ما",
       teamHeading: "آدم‌هایی که پشت هر پروژه هستند",
-      tabAgents: "تیم ایجنت‌ها",
       tabEditors: "تیم تدوین",
       tabDevelopers: "تیم وب",
       workEyebrow: "نمونه‌کارها",
@@ -70,7 +75,7 @@
         "قیمت نهایی بسته به جزئیات هر پروژه مشخص می‌شود. برای استعلام دقیق یا ثبت سفارش با ما در تماس باشید.",
       priceOnRequest: "استعلام قیمت",
       recommended: "پیشنهاد ما",
-      choosePlan: "انتخاب",
+      choosePlan: "انتخاب {name}",
       included: "شامل",
       notIncluded: "در این پکیج نیست",
       planLabel: "پکیج {name}",
@@ -92,16 +97,15 @@
       waName: "نام",
       waPlan: "پکیج",
       waMessage: "پیام",
-      emailSubject: "پیام از طرف",
+      emailSubject: "پیام از طرف {name}",
       contactUnavailable: "اطلاعات این مسیر ارتباطی هنوز تنظیم نشده است.",
-      footerTagline: "ایجنت‌های هوش مصنوعی، تدوین ویدیو و طراحی وب — در یک تیم.",
+      footerTagline: "تدوین ویدیو، موشن‌گرافیک و طراحی وب — در یک تیم.",
       footerRights: "تمامی حقوق محفوظ است.",
       backToTop: "بازگشت به بالا ↑",
       modalClose: "بستن",
       videoError: "فایل ویدیو پیدا نشد. مطمئن شوید فایل در پوشه media قرار دارد."
     },
     en: {
-      langBtn: "FA",
       skipLink: "Skip to content",
       navServices: "Services",
       navTeam: "Team",
@@ -115,23 +119,21 @@
       heroEyebrow: "AI-first creative studio",
       heroBtnWork: "See our work",
       heroBtnPricing: "Plans & pricing",
-      phoneAgents: "New AI agent review",
       phoneEditors: "Fast-paced edit",
       statTeams: "Specialist teams",
       statMembers: "Team members",
       statProjects: "Portfolio pieces",
       statPlans: "Plans",
       servicesEyebrow: "What we do",
-      servicesHeading: "Three specialist teams, one studio",
+      servicesHeading: "Two specialist teams, one studio",
       servicesDesc:
-        "From showcasing the newest AI agents to editing reels and building websites — everything your brand needs to be seen, under one roof.",
+        "From reels and motion graphics to designing and building websites — everything your brand needs to be seen, under one roof.",
       tileLink: "Meet the team",
       ctaTileTitle: "Have a project in mind?",
-      ctaTileText: "Tell us what you need and we'll suggest the right mix of our three teams.",
+      ctaTileText: "Tell us what you need and we'll suggest the right mix of our teams.",
       ctaTileBtn: "Let's talk",
       teamEyebrow: "Our team",
       teamHeading: "The people behind every project",
-      tabAgents: "Agents Team",
       tabEditors: "Editing Team",
       tabDevelopers: "Web Team",
       workEyebrow: "Portfolio",
@@ -149,7 +151,7 @@
       pricingNote: "Final prices depend on each project's details. Get in touch for an exact quote or to place an order.",
       priceOnRequest: "Price on request",
       recommended: "Recommended",
-      choosePlan: "Choose",
+      choosePlan: "Choose {name}",
       included: "Included",
       notIncluded: "not included",
       planLabel: "{name} plan",
@@ -171,18 +173,94 @@
       waName: "Name",
       waPlan: "Plan",
       waMessage: "Message",
-      emailSubject: "Message from",
+      emailSubject: "Message from {name}",
       contactUnavailable: "This contact channel is not configured yet.",
-      footerTagline: "AI agents, video editing, and web design — in one team.",
+      footerTagline: "Video editing, motion graphics, and web design — in one team.",
       footerRights: "All rights reserved.",
       backToTop: "Back to top ↑",
       modalClose: "Close",
       videoError: "Video file not found. Make sure it's in the media folder."
+    },
+    ps: {
+      skipLink: "منځپانګې ته ورشئ",
+      navServices: "خدمتونه",
+      navTeam: "زموږ ټیم",
+      navWork: "نمونه کارونه",
+      navProcess: "د کار بهیر",
+      navPricing: "تعرفې",
+      navContact: "اړیکه",
+      headerCta: "د پروژې فرمایش",
+      menuOpen: "مینو پرانیستل",
+      menuClose: "مینو تړل",
+      heroEyebrow: "د مصنوعي ځیرکتیا خلاق سټوډیو",
+      heroBtnWork: "نمونه کارونه وګورئ",
+      heroBtnPricing: "تعرفې او کڅوړې",
+      phoneEditors: "په چټک ریتم ایډیټ",
+      statTeams: "مسلکي ټیمونه",
+      statMembers: "د ټیم غړي",
+      statProjects: "نمونه کارونه",
+      statPlans: "کڅوړې",
+      servicesEyebrow: "زموږ خدمتونه",
+      servicesHeading: "دوه مسلکي ټیمونه، یو سټوډیو",
+      servicesDesc:
+        "د ریلز او موشن ګرافیک له ایډیټ نیولې د ویب پاڼې تر ډیزاین او جوړولو پورې؛ هر هغه څه چې ستاسو برنډ ته د لیدل کېدو لپاره اړین دي، د یوه چت لاندې.",
+      tileLink: "له ټیم سره پېژندنه",
+      ctaTileTitle: "په ذهن کې مو کومه پروژه شته؟",
+      ctaTileText: "ووایاست څه غواړئ؛ موږ به ستاسو لپاره زموږ د ټیمونو غوره ترکیب وړاندیز کړو.",
+      ctaTileBtn: "خبرې پیل کړئ",
+      teamEyebrow: "زموږ ټیم",
+      teamHeading: "هغه کسان چې د هرې پروژې تر شا دي",
+      tabEditors: "د ایډیټ ټیم",
+      tabDevelopers: "د ویب ټیم",
+      workEyebrow: "نمونه کارونه",
+      workHeading: "هغه کارونه چې موږ جوړ کړي",
+      filterAll: "ټول",
+      playVideo: "ویډیو پلی کړئ",
+      openLink: "لینک وګورئ ↗",
+      processEyebrow: "د همکارۍ بهیر",
+      processHeading: "له مفکورې تر سپارلو، په څلورو ګامونو کې",
+      processDesc: "هره پروژه په یوې لنډې خبرې پیلېږي او تر وروستي سپارلو پورې په هر پړاو کې خبر یاست.",
+      pricingEyebrow: "تعرفې",
+      pricingHeading: "خپله مناسبه کڅوړه وټاکئ",
+      pricingSubheading: "هغه پلان چې ستاسو له سوداګرۍ سره وده کوي",
+      pricingNote: "وروستۍ بیه د هرې پروژې د جزییاتو له مخې ټاکل کېږي. د دقیقې بیې یا فرمایش لپاره له موږ سره اړیکه ونیسئ.",
+      priceOnRequest: "د بیې پوښتنه",
+      recommended: "زموږ وړاندیز",
+      choosePlan: "{name} وټاکئ",
+      included: "شامل",
+      notIncluded: "په دې کڅوړه کې نشته",
+      planLabel: "د {name} کڅوړه",
+      ctaHeading: "راځئ خپله بله پروژه یوځای جوړه کړو",
+      ctaDesc: "ریلز، موشن یا ویب پاڼه؛ خپله مفکوره ووایاست څو غوره لاره او بیه وړاندیز کړو.",
+      ctaBtn: "خبرې پیل کړئ",
+      contactEyebrow: "له موږ سره اړیکه",
+      contactHeading: "د پروژې فرمایش او له ZEN ټیم سره همکاري",
+      contactDesc: "د پروژې فرمایش، د بیې پوښتنې یا همکارۍ لپاره پیغام راولېږئ، یا موږ په انسټاګرام کې تعقیب کړئ.",
+      nameLabel: "ستاسو نوم",
+      namePlaceholder: "د بېلګې په توګه احمد کریمي",
+      planLabelField: "کڅوړه یا خدمت",
+      planGeneral: "مشوره / لا ډاډه نه یم",
+      messageLabel: "ستاسو پیغام",
+      messagePlaceholder: "د پروژې، مهالوېش یا هرې پوښتنې په اړه ولیکئ...",
+      sendWhatsapp: "په واټساپ کې لېږل",
+      sendEmail: "د برېښنالیک له لارې لېږل",
+      formError: "مهرباني وکړئ خپل نوم او پیغام ولیکئ.",
+      waName: "نوم",
+      waPlan: "کڅوړه",
+      waMessage: "پیغام",
+      emailSubject: "د {name} لخوا پیغام",
+      contactUnavailable: "د دې اړیکې لاره لا نه ده تنظیم شوې.",
+      footerTagline: "د ویډیو ایډیټ، موشن ګرافیک او ویب ډیزاین — په یوه ټیم کې.",
+      footerRights: "ټول حقونه خوندي دي.",
+      backToTop: "بېرته پورته ↑",
+      modalClose: "تړل",
+      videoError: "د ویډیو فایل ونه موندل شو. ډاډ ترلاسه کړئ چې فایل د media په فولډر کې دی."
     }
   };
 
-  const TEAM_TAB_KEY = { agents: "tabAgents", editors: "tabEditors", developers: "tabDevelopers" };
-  const TEAM_GLYPH = { agents: "AI", editors: "EDIT", developers: "</>" };
+
+  const TEAM_TAB_KEY = { editors: "tabEditors", developers: "tabDevelopers" };
+  const TEAM_GLYPH = { editors: "EDIT", developers: "</>" };
 
   const ICONS = {
     email: [["rect", { x: "3", y: "5", width: "18", height: "14", rx: "2" }], ["path", { d: "m3 7 9 6 9-6" }]],
@@ -223,7 +301,7 @@
     headerWrap: $("header-wrap"),
     nav: $("nav"),
     menuToggle: $("menu-toggle"),
-    langToggle: $("lang-toggle"),
+    langSwitch: $("lang-switch"),
     progress: $("scroll-progress"),
     heroTitle: $("hero-title"),
     heroSubtitle: $("hero-subtitle"),
@@ -251,12 +329,15 @@
     videoModalTitle: $("video-modal-title"),
     videoContainer: $("video-container"),
     closeVideoModal: $("close-video-modal"),
-    toast: $("toast")
+    toast: $("toast"),
+    ambient: $("ambient"),
+    heroInner: document.querySelector(".hero-inner")
   };
 
   function getSavedLang() {
     try {
-      return localStorage.getItem(LANG_KEY) === "en" ? "en" : "fa";
+      const saved = localStorage.getItem(LANG_KEY);
+      return saved && Object.prototype.hasOwnProperty.call(LANGS, saved) ? saved : "fa";
     } catch {
       return "fa";
     }
@@ -268,11 +349,16 @@
     } catch {}
   }
 
-  const dict = () => I18N[currentLang];
+  const dict = () => I18N[currentLang] || I18N.fa;
+  const isRtl = () => LANGS[currentLang].dir === "rtl";
 
   function t(val) {
-    if (val && typeof val === "object") return val[currentLang] ?? val.fa ?? val.en ?? "";
+    if (val && typeof val === "object") return val[currentLang] || val.fa || val.en || "";
     return val ?? "";
+  }
+
+  function fill(template, name) {
+    return String(template).replace("{name}", name);
   }
 
   function el(tag, className, text) {
@@ -307,7 +393,7 @@
   }
 
   function formatNumber(value) {
-    return value.toLocaleString(currentLang === "fa" ? "fa-IR" : "en-US");
+    return value.toLocaleString(LANGS[currentLang].locale);
   }
 
   function sanitizeUrl(rawUrl, allowMailto = false) {
@@ -412,16 +498,15 @@
      ------------------------------------------------------------------ */
   function applyStaticText() {
     const d = dict();
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+    document.documentElement.lang = LANGS[currentLang].htmlLang;
+    document.documentElement.dir = LANGS[currentLang].dir;
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const value = d[node.dataset.i18n];
       if (value) node.textContent = value;
     });
-    if (els.langToggle) {
-      els.langToggle.textContent = d.langBtn;
-      els.langToggle.setAttribute("aria-label", currentLang === "fa" ? "English" : "فارسی");
-    }
+    els.langSwitch?.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
+    });
     if (els.contactName) els.contactName.placeholder = d.namePlaceholder;
     if (els.contactMessage) els.contactMessage.placeholder = d.messagePlaceholder;
     els.closeVideoModal?.setAttribute("aria-label", d.modalClose);
@@ -491,12 +576,11 @@
   // Once media files exist, the hero phones play the first reel of each team.
   function setupHeroMedia() {
     if (!els.heroVisual) return;
-    els.heroVisual.querySelectorAll(".mock-phone[data-team]").forEach((phone) => {
-      const team = (data.teams || []).find((tm) => tm.id === phone.dataset.team);
+    els.heroVisual.querySelectorAll("[data-hero-media][data-team]").forEach((screen) => {
+      const team = (data.teams || []).find((tm) => tm.id === screen.dataset.team);
       const project = team && (team.projects || []).find((p) => p.video);
       const video = project && previewVideo(project.video);
-      const screen = phone.querySelector(".phone-screen");
-      if (video && screen) screen.prepend(video);
+      if (video) screen.prepend(video);
     });
   }
 
@@ -526,6 +610,76 @@
         layer.style.setProperty("--py", "0");
       });
     });
+  }
+
+  /* ------------------------------------------------------------------
+     Ambient background
+     ------------------------------------------------------------------ */
+  function ribbonLayer(name, opts) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", `ambient-layer ambient-${name}`);
+    svg.setAttribute("viewBox", "0 0 1600 1000");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    svg.setAttribute("focusable", "false");
+
+    const defs = document.createElementNS(ns, "defs");
+    const grad = document.createElementNS(ns, "linearGradient");
+    const gradId = `ambient-grad-${name}`;
+    grad.setAttribute("id", gradId);
+    grad.setAttribute("x1", "0");
+    grad.setAttribute("y1", "1");
+    grad.setAttribute("x2", "1");
+    grad.setAttribute("y2", "0");
+    [[0, 0], [0.45, opts.peak], [0.7, opts.peak * 0.6], [1, 0]].forEach(([offset, alpha]) => {
+      const stop = document.createElementNS(ns, "stop");
+      stop.setAttribute("offset", String(offset));
+      stop.setAttribute("stop-color", opts.color);
+      stop.setAttribute("stop-opacity", String(alpha));
+      grad.appendChild(stop);
+    });
+    defs.appendChild(grad);
+
+    const group = document.createElementNS(ns, "g");
+    group.setAttribute("fill", "none");
+    group.setAttribute("stroke", `url(#${gradId})`);
+    group.setAttribute("stroke-width", String(opts.width));
+    group.setAttribute("stroke-linecap", "round");
+    if (opts.blur) {
+      const filter = document.createElementNS(ns, "filter");
+      const filterId = `ambient-blur-${name}`;
+      filter.setAttribute("id", filterId);
+      filter.setAttribute("x", "-20%");
+      filter.setAttribute("y", "-20%");
+      filter.setAttribute("width", "140%");
+      filter.setAttribute("height", "140%");
+      const blur = document.createElementNS(ns, "feGaussianBlur");
+      blur.setAttribute("stdDeviation", String(opts.blur));
+      filter.appendChild(blur);
+      defs.appendChild(filter);
+      group.setAttribute("filter", `url(#${filterId})`);
+    }
+    svg.appendChild(defs);
+
+    for (let k = 0; k < opts.count; k++) {
+      const s = k * opts.spread;
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute(
+        "d",
+        `M -200 ${1000 - s * 0.3} C 380 ${900 - s}, 760 ${260 + s * 0.8}, 1800 ${40 + s * 1.2}`
+      );
+      group.appendChild(path);
+    }
+    svg.appendChild(group);
+    return svg;
+  }
+
+  function buildAmbient() {
+    if (!els.ambient) return;
+    els.ambient.replaceChildren(
+      ribbonLayer("glow", { count: 3, spread: 46, width: 70, blur: 30, color: "#1E6B4F", peak: 0.7 }),
+      ribbonLayer("strands", { count: 9, spread: 15, width: 1.2, color: "#7FC7A1", peak: 0.3 })
+    );
   }
 
   /* ------------------------------------------------------------------
@@ -581,22 +735,23 @@
     const d = dict();
     const cards = data.aboutCards || [];
     const teams = data.teams || [];
-    const layout = [
-      { cls: "tile tile-tall", viz: vizOrbit },
-      { cls: "tile tile-wide", viz: vizTimeline },
-      { cls: "tile", viz: vizCode }
-    ];
+    const layout = {
+      editors: { cls: "tile tile-wide", viz: vizTimeline, lead: false },
+      developers: { cls: "tile tile-tall", viz: vizCode, lead: false }
+    };
+    const fallback = { cls: "tile", viz: vizOrbit, lead: true };
     const frag = document.createDocumentFragment();
 
     cards.slice(0, 3).forEach((card, i) => {
-      const spec = layout[i];
-      const tile = el("article", spec.cls);
       const teamId = teams[i] && teams[i].id;
+      const spec = layout[teamId] || fallback;
+      const tile = el("article", spec.cls);
+      if (teamId) tile.dataset.team = teamId;
       const visual = spec.viz();
-      if (i === 0) tile.append(el("span", "tile-num", "01"), visual);
-      else tile.appendChild(el("span", "tile-num", String(i + 1).padStart(2, "0")));
+      tile.appendChild(el("span", "tile-num", String(i + 1).padStart(2, "0")));
+      if (spec.lead) tile.appendChild(visual);
       tile.append(el("h3", "", t(card.title)), el("p", "", t(card.text)));
-      if (i !== 0) tile.appendChild(visual);
+      if (!spec.lead) tile.appendChild(visual);
 
       if (teamId) {
         const link = el("a", "tile-link", d.tileLink);
@@ -612,7 +767,7 @@
       frag.appendChild(tile);
     });
 
-    const cta = el("article", "tile tile-cta");
+    const cta = el("article", cards.length % 2 === 0 ? "tile tile-cta tile-wide" : "tile tile-cta");
     const copy = el("div");
     copy.append(el("h3", "", d.ctaTileTitle), el("p", "", d.ctaTileText));
     const btn = el("a", "btn btn-dark", d.ctaTileBtn);
@@ -667,6 +822,7 @@
 
       const panel = el("div", "team-panel");
       panel.id = `panel-${team.id}`;
+      panel.dataset.team = team.id;
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", tab.id);
       panel.hidden = !selected;
@@ -699,6 +855,7 @@
     els.teamPanels?.querySelectorAll(".team-panel").forEach((panel) => {
       panel.hidden = panel.id !== `panel-${teamId}`;
     });
+    requestAnimationFrame(revealPassed);
   }
 
   function setupTabKeys() {
@@ -706,7 +863,7 @@
       const tabs = Array.from(els.teamTabs.querySelectorAll(".tab"));
       const index = tabs.findIndex((tab) => tab.dataset.team === activeTeam);
       if (index < 0) return;
-      const rtl = currentLang === "fa";
+      const rtl = isRtl();
       let next = null;
       if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) next = (index + 1) % tabs.length;
       else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) next = (index - 1 + tabs.length) % tabs.length;
@@ -866,7 +1023,7 @@
      Pricing
      ------------------------------------------------------------------ */
   function planDisplayName(plan) {
-    return dict().planLabel.replace("{name}", t(plan.name));
+    return fill(dict().planLabel, t(plan.name));
   }
 
   function renderPricing() {
@@ -904,7 +1061,7 @@
       if (price && unit) row.appendChild(el("span", "price-unit", unit));
       card.appendChild(row);
 
-      const btn = el("button", plan.featured ? "btn btn-cream price-order" : "btn btn-ghost price-order", `${d.choosePlan} ${name}`);
+      const btn = el("button", plan.featured ? "btn btn-cream price-order" : "btn btn-ghost price-order", fill(d.choosePlan, name));
       btn.type = "button";
       btn.addEventListener("click", () => startOrder(plan.id));
       card.appendChild(btn);
@@ -1044,6 +1201,7 @@
     return { name, message, plan: plan ? planDisplayName(plan) : dict().planGeneral };
   }
 
+
   function setupContactForm() {
     const ch = contactChannels();
 
@@ -1061,7 +1219,7 @@
       if (!ch.mailUrl) return showToast(d.contactUnavailable);
       const p = readForm();
       if (!p) return;
-      const subject = `${d.emailSubject} ${p.name} — ${p.plan}`;
+      const subject = `${fill(d.emailSubject, p.name)} — ${p.plan}`;
       window.location.href = `${ch.mailUrl}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(p.message)}`;
     });
 
@@ -1170,6 +1328,7 @@
     const anchors = els.nav ? Array.from(els.nav.querySelectorAll('a[href^="#"]')) : [];
     let ticking = false;
     let active = "";
+    let heroProgress = -1;
 
     const update = () => {
       ticking = false;
@@ -1177,6 +1336,25 @@
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (els.progress) els.progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       els.headerWrap?.classList.toggle("is-scrolled", y > 20);
+      revealPassed();
+      updateSpotlight();
+
+      if (!prefersReducedMotion) {
+        if (els.ambient) {
+          const shift = max > 0 ? (y / max) * window.innerHeight * 0.08 : 0;
+          ambientState.shift = shift;
+          applyAmbient();
+        }
+        const hero = els.heroInner;
+        if (hero) {
+          const p = Math.min(1, Math.max(0, y / Math.max(1, hero.parentElement.offsetHeight)));
+          if (p !== heroProgress) {
+            heroProgress = p;
+            hero.style.transform = p > 0 ? `translate3d(0, ${(p * 60).toFixed(1)}px, 0)` : "";
+            hero.style.opacity = p > 0 ? String(+(1 - p * 0.55).toFixed(3)) : "";
+          }
+        }
+      }
 
       let current = "";
       anchors.forEach((a) => {
@@ -1208,21 +1386,32 @@
   }
 
   const REVEAL_SELECTOR =
-    ".section-head, .tile, .tabs, .team-panels, .work-card, .step, .price-card, .cta-card, .contact-info, .contact-form, .footer-top";
+    ".section-head, .tile, .tabs, .team-intro, .member, .work-card, .step, .price-card, .cta-card, .contact-info, .contact-form, .footer-top";
+  const REVEAL_OFFSET = 40;
 
-  function setupReveal() {
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
+  function inView(node) {
+    if (!node.getClientRects().length) return false;
+    return node.getBoundingClientRect().top < window.innerHeight - REVEAL_OFFSET;
+  }
+
+  function showReveal(node) {
+    node.classList.add("is-visible");
+    revealObserver?.unobserve(node);
+  }
+
+  // Catches elements the observer missed, e.g. after a fast jump or a late scroll event.
+  function revealPassed() {
+    if (!revealObserver) return;
+    document.querySelectorAll(".reveal:not(.is-visible)").forEach((node) => {
+      if (inView(node)) showReveal(node);
+    });
+  }
+
+  function registerReveal(skipInView) {
+    if (!revealObserver) return;
     document.querySelectorAll(REVEAL_SELECTOR).forEach((node) => {
+      if (node.classList.contains("reveal")) return;
+      if (skipInView && inView(node)) return;
       const siblings = node.parentElement ? Array.from(node.parentElement.children) : [];
       const index = Math.max(0, siblings.indexOf(node));
       node.style.setProperty("--reveal-delay", `${Math.min(index, 5) * 90}ms`);
@@ -1231,19 +1420,91 @@
     });
   }
 
+  function setupReveal() {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) showReveal(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: `0px 0px -${REVEAL_OFFSET}px 0px` }
+    );
+    registerReveal(false);
+    splitWords();
+    window.addEventListener("load", revealPassed);
+    window.addEventListener("hashchange", () => requestAnimationFrame(revealPassed));
+  }
+
+  const SPLIT_SELECTOR =
+    ".section-head h2[data-i18n], .pricing-heading > [data-i18n], .cta-copy h2[data-i18n], .contact-info h2[data-i18n]";
+
+  // Wraps heading words so they can rise in sequence; the full text stays available to screen readers.
+  function splitWords() {
+    if (!revealObserver) return;
+    document.querySelectorAll(SPLIT_SELECTOR).forEach((node) => {
+      const text = node.textContent.trim();
+      if (!text) return;
+      const frag = document.createDocumentFragment();
+      text.split(/\s+/).forEach((word, i) => {
+        if (i) frag.appendChild(document.createTextNode(" "));
+        const span = el("span", "word", word);
+        span.style.setProperty("--i", String(i));
+        span.setAttribute("aria-hidden", "true");
+        frag.appendChild(span);
+      });
+      frag.appendChild(el("span", "sr-only", text));
+      node.replaceChildren(frag);
+    });
+  }
+
+  const SPOTLIGHT_SELECTOR = ".tile, .price-card, .member, .work-card, .cta-card, .contact-form";
+
+  function applyAmbient() {
+    if (!els.ambient) return;
+    const x = ambientState.px * -16;
+    const y = ambientState.py * -12 - ambientState.shift;
+    els.ambient.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  }
+
+  // Re-reads the card under a resting cursor so the glow stays aligned while the page scrolls.
+  function updateSpotlight() {
+    if (!pointer.active) return;
+    const target = document.elementFromPoint(pointer.x, pointer.y);
+    const card = target ? target.closest(SPOTLIGHT_SELECTOR) : null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${(pointer.x - r.left).toFixed(1)}px`);
+    card.style.setProperty("--my", `${(pointer.y - r.top).toFixed(1)}px`);
+  }
+
   function setupSpotlight() {
+    let queued = false;
+    const frame = () => {
+      queued = false;
+      updateSpotlight();
+      if (!prefersReducedMotion) {
+        ambientState.px = pointer.x / window.innerWidth - 0.5;
+        ambientState.py = pointer.y / window.innerHeight - 0.5;
+        applyAmbient();
+      }
+    };
     document.addEventListener(
       "pointermove",
       (e) => {
-        if (e.pointerType !== "mouse" || !(e.target instanceof Element)) return;
-        const card = e.target.closest(".tile, .price-card");
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        if (e.pointerType !== "mouse") return;
+        pointer.active = true;
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(frame);
       },
       { passive: true }
     );
+    document.documentElement.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -1263,11 +1524,15 @@
   function init() {
     if (els.footerYear) els.footerYear.textContent = String(new Date().getFullYear());
 
-    els.langToggle?.addEventListener("click", () => {
-      currentLang = currentLang === "fa" ? "en" : "fa";
+    els.langSwitch?.addEventListener("click", (e) => {
+      const btn = e.target instanceof Element ? e.target.closest(".lang-btn") : null;
+      const lang = btn?.dataset.lang;
+      if (!lang || lang === currentLang || !LANGS[lang]) return;
+      currentLang = lang;
       saveLang(currentLang);
       renderAll();
-      document.querySelectorAll(".work-card, .tile, .step, .price-card").forEach((n) => n.classList.add("is-visible"));
+      registerReveal(true);
+      splitWords();
       els.processList?.classList.add("is-drawn");
     });
 
@@ -1288,6 +1553,7 @@
     });
 
     renderAll();
+    buildAmbient();
     renderContact();
     setupContactForm();
     setupHeroMedia();

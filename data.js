@@ -2,12 +2,14 @@ window.ZEN_DATA = {
   brand: {
     name: "Zen AI Studio",
     heroTitle: {
-      fa: "تیم ZEN؛ ایجنت‌های هوش مصنوعی، تدوین ویدیو و طراحی وب",
-      en: "ZEN Team — AI Agents, Video Editing & Web Development"
+      fa: "تیم ZEN؛ تدوین ویدیو و طراحی وب",
+      ps: "د ZEN ټیم؛ د ویډیو ایډیټ او ویب ډیزاین",
+      en: "ZEN Team — Video Editing & Web Development"
     },
     heroSubtitle: {
-      fa: "ما در اینستاگرام جدیدترین ایجنت‌های هوش مصنوعی را معرفی می‌کنیم و برای برندها و کسب‌وکارها ریلز، موشن‌گرافیک و وب‌سایت حرفه‌ای می‌سازیم. اعضای تیم، نمونه‌کارها و تعرفه‌های ما را ببینید.",
-      en: "We showcase the latest AI agents on Instagram and produce reels, motion graphics, and professional websites for brands and businesses. Meet the team, see our work, and check our rates."
+      fa: "ما برای برندها و کسب‌وکارها ریلز، موشن‌گرافیک و وب‌سایت حرفه‌ای می‌سازیم. اعضای تیم، نمونه‌کارها و تعرفه‌های ما را ببینید.",
+      ps: "موږ د برنډونو او سوداګریو لپاره ریلز، موشن ګرافیک او مسلکي ویب پاڼې جوړوو. د ټیم غړي، نمونه کارونه او تعرفې مو وګورئ.",
+      en: "We produce reels, motion graphics, and professional websites for brands and businesses. Meet the team, see our work, and check our rates."
     }
   },
 
@@ -20,23 +22,18 @@ window.ZEN_DATA = {
 
   aboutCards: [
     {
-      title: { fa: "معرفی ایجنت‌های جدید AI", en: "New AI Agents Showcase" },
-      text: {
-        fa: "تست واقعی و معرفی جدیدترین ایجنت‌های هوش مصنوعی در قالب ویدیوها و ریلزهای کوتاه اینستاگرام.",
-        en: "Hands-on demos and Instagram reels introducing the latest AI agents and practical workflows."
-      }
-    },
-    {
-      title: { fa: "تدوین و تولید محتوا", en: "Video Editing & Content" },
+      title: { fa: "تدوین و تولید محتوا", ps: "ایډیټ او د منځپانګې جوړول", en: "Video Editing & Content" },
       text: {
         fa: "تدوین حرفه‌ای ویدیوهای کوتاه، ریلز، صداگذاری و موشن‌گرافیک برای پیج و برند شما.",
+        ps: "ستاسو د پاڼې او برنډ لپاره د لنډو ویډیوګانو، ریلز، غږ ورکولو او موشن ګرافیک مسلکي ایډیټ.",
         en: "Professional short-form editing, reels, sound design, and motion graphics for your page and brand."
       }
     },
     {
-      title: { fa: "طراحی وب‌سایت و برنامه‌نویسی", en: "Web Design & Development" },
+      title: { fa: "طراحی وب‌سایت و برنامه‌نویسی", ps: "د ویب پاڼې ډیزاین او پروګرام جوړونه", en: "Web Design & Development" },
       text: {
         fa: "طراحی و ساخت وب‌سایت مدرن، فرانت‌اند، بک‌اند و پروژه‌های اختصاصی از صفر تا انتشار.",
+        ps: "د عصري ویب پاڼو، فرانټ اېنډ، بک اېنډ او ځانګړو پروژو ډیزاین او جوړول، له پیله تر خپرېدو.",
         en: "Designing and building modern websites, front-end, back-end, and custom projects from scratch to launch."
       }
     }
@@ -44,104 +41,47 @@ window.ZEN_DATA = {
 
   teams: [
     {
-      id: "agents",
-      badge: { fa: "تیم اول • AI Agents & Reels", en: "Team 01 • AI Agents & Reels" },
-      title: { fa: "تیم ایجنت‌های هوش مصنوعی", en: "AI Agents Team" },
-      subtitle: {
-        fa: "تولید ویدیوهای معرفی، بررسی و تست کاربردی جدیدترین ایجنت‌های هوش مصنوعی در اینستاگرام",
-        en: "Creating Instagram videos and reels testing and showcasing the latest AI agents"
-      },
-      portfolioTitle: { fa: "نمونه‌کارهای تیم ایجنت‌ها", en: "AI Agents Portfolio" },
-      portfolioSubtitle: {
-        fa: "ریلزها و ویدیوهای معرفی ابزارها و ایجنت‌های جدید هوش مصنوعی",
-        en: "Reels and showcase videos of new AI tools and agents"
-      },
-      members: [
-        {
-          name: { fa: "", en: "" },
-          role: { fa: "پژوهشگر و تولیدکننده محتوای ایجنت‌های AI", en: "AI Agents Researcher & Creator" },
-          photo: "",
-          initials: ""
-        },
-        {
-          name: { fa: "", en: "" },
-          role: { fa: "تولیدکننده محتوای ایجنت‌ها در اینستاگرام", en: "Instagram AI Content Creator" },
-          photo: "",
-          initials: ""
-        },
-        {
-          name: { fa: "", en: "" },
-          role: { fa: "متخصص تست و سناریونویسی AI", en: "AI Testing & Workflow Specialist" },
-          photo: "",
-          initials: ""
-        }
-      ],
-      projects: [
-        {
-          category: { fa: "Instagram Reel", en: "Instagram Reel" },
-          title: { fa: "معرفی و تست ایجنت‌های هوش مصنوعی جدید", en: "Reviewing & Testing New AI Agents" },
-          description: {
-            fa: "ویدیوی کوتاه اینستاگرام برای معرفی ایجنت‌های تازه و نمایش کاربرد واقعی آن‌ها در کارهای روزمره.",
-            en: "Short-form Instagram video showcasing new AI agents and real-world use cases."
-          },
-          image: "",
-          video: "media/agents/agent-demo.mp4",
-          websiteUrl: "https://instagram.com/zen.team",
-          linkLabel: { fa: "مشاهده در اینستاگرام ↗", en: "View on Instagram ↗" }
-        },
-        {
-          category: { fa: "AI Showcase", en: "AI Showcase" },
-          title: { fa: "مقایسه ابزارها و ایجنت‌های هوشمند", en: "Comparing Smart AI Tools & Agents" },
-          description: {
-            fa: "تست سرعت، دقت و عملکرد ایجنت‌های خودکار در قالب ویدیوهای کوتاه برای پیج.",
-            en: "Testing speed, accuracy, and real workflows of autonomous AI agents in bite-sized videos."
-          },
-          image: "",
-          video: "",
-          websiteUrl: "https://instagram.com/zen.team",
-          linkLabel: { fa: "مشاهده در اینستاگرام ↗", en: "View on Instagram ↗" }
-        }
-      ]
-    },
-    {
       id: "editors",
-      badge: { fa: "تیم دوم • Video & Editing", en: "Team 02 • Video & Editing" },
-      title: { fa: "تیم تدوین و ادیت", en: "Video Editing Team" },
+      badge: { fa: "تیم اول • Video & Editing", ps: "لومړی ټیم • Video & Editing", en: "Team 01 • Video & Editing" },
+      title: { fa: "تیم تدوین و ادیت", ps: "د ایډیټ ټیم", en: "Video Editing Team" },
       subtitle: {
         fa: "ساخت ریلزهای حرفه‌ای اینستاگرام، موشن‌گرافیک، صداگذاری و اصلاح رنگ",
+        ps: "د انسټاګرام مسلکي ریلز، موشن ګرافیک، غږ ورکول او رنګ سمول",
         en: "Producing sharp Instagram reels, motion graphics, sound design, and color grading"
       },
-      portfolioTitle: { fa: "نمونه‌کارهای تدوین", en: "Editing Portfolio" },
+      portfolioTitle: { fa: "نمونه‌کارهای تدوین", ps: "د ایډیټ نمونه کارونه", en: "Editing Portfolio" },
       portfolioSubtitle: {
         fa: "ریلزها، موشن‌ها و ویدیوهای کوتاهی که تیم ما ادیت کرده است",
+        ps: "ریلز، موشن او لنډې ویډیوګانې چې زموږ ټیم ایډیټ کړې دي",
         en: "Reels, motion pieces, and short videos edited by our team"
       },
       members: [
         {
-          name: { fa: "", en: "" },
-          role: { fa: "تدوینگر ارشد ریلز", en: "Lead Reels Editor" },
+          name: { fa: "", ps: "", en: "" },
+          role: { fa: "تدوینگر ارشد ریلز", ps: "د ریلز مشر ایډیټر", en: "Lead Reels Editor" },
           photo: "",
           initials: ""
         },
         {
-          name: { fa: "", en: "" },
-          role: { fa: "طراح موشن‌گرافیک", en: "Motion Graphics Designer" },
+          name: { fa: "", ps: "", en: "" },
+          role: { fa: "طراح موشن‌گرافیک", ps: "د موشن ګرافیک ډیزاینر", en: "Motion Graphics Designer" },
           photo: "",
           initials: ""
         },
         {
-          name: { fa: "", en: "" },
-          role: { fa: "تدوینگر ویدیوهای کوتاه و صداگذاری", en: "Short-Form & Sound Editor" },
+          name: { fa: "", ps: "", en: "" },
+          role: { fa: "تدوینگر ویدیوهای کوتاه و صداگذاری", ps: "د لنډو ویډیوګانو او غږ ایډیټر", en: "Short-Form & Sound Editor" },
           photo: "",
           initials: ""
         }
       ],
       projects: [
         {
-          category: { fa: "تدوین ریلز", en: "Reels Editing" },
-          title: { fa: "تدوین ریلز جذاب با ریتم سریع", en: "Fast-Paced Reels Edit" },
+          category: { fa: "تدوین ریلز", ps: "د ریلز ایډیټ", en: "Reels Editing" },
+          title: { fa: "تدوین ریلز جذاب با ریتم سریع", ps: "په چټک ریتم زړه راښکونکی ریلز ایډیټ", en: "Fast-Paced Reels Edit" },
           description: {
             fa: "ریلز ۴۵ ثانیه‌ای با کات‌های دقیق، صداگذاری حرفه‌ای و جذب مخاطب در سه ثانیه اول.",
+            ps: "۴۵ ثانیه‌یي ریلز له دقیقو کټونو، مسلکي غږ ورکولو او په لومړیو درېیو ثانیو کې د لیدونکي له راښکلو سره.",
             en: "A 45-second reel with tight cuts, polished sound design, and a strong 3-second hook."
           },
           image: "",
@@ -149,10 +89,11 @@ window.ZEN_DATA = {
           websiteUrl: ""
         },
         {
-          category: { fa: "موشن‌گرافیک", en: "Motion Graphics" },
-          title: { fa: "زیرنویس متحرک و موشن ریلز", en: "Motion Captions & Visual Polish" },
+          category: { fa: "موشن‌گرافیک", ps: "موشن ګرافیک", en: "Motion Graphics" },
+          title: { fa: "زیرنویس متحرک و موشن ریلز", ps: "خوځنده سب ټایټل او موشن ریلز", en: "Motion Captions & Visual Polish" },
           description: {
             fa: "انیمیشن متن، ترنزیشن‌های تمیز و اصلاح رنگ سینمایی برای ویدیوهای اینستاگرام.",
+            ps: "د متن انیمېشن، پاک ټرانزیشنونه او د انسټاګرام ویډیوګانو لپاره سینمایي رنګ سمول.",
             en: "Animated captions, clean transitions, and cinematic color grading for Instagram videos."
           },
           image: "",
@@ -163,55 +104,59 @@ window.ZEN_DATA = {
     },
     {
       id: "developers",
-      badge: { fa: "تیم سوم • Web & Coding", en: "Team 03 • Web & Coding" },
-      title: { fa: "تیم طراحی وب و برنامه‌نویسی", en: "Web & Development Team" },
+      badge: { fa: "تیم دوم • Web & Coding", ps: "دوهم ټیم • Web & Coding", en: "Team 02 • Web & Coding" },
+      title: { fa: "تیم طراحی وب و برنامه‌نویسی", ps: "د ویب ډیزاین او پروګرام جوړونې ټیم", en: "Web & Development Team" },
       subtitle: {
         fa: "طراحی و ساخت وب‌سایت، فرانت‌اند، بک‌اند و پروژه‌های اختصاصی از صفر تا انتشار",
+        ps: "د ویب پاڼې ډیزاین او جوړول، فرانټ اېنډ، بک اېنډ او ځانګړې پروژې له پیله تر خپرېدو",
         en: "Designing and building websites, front-end, back-end, and custom projects from scratch to launch"
       },
-      portfolioTitle: { fa: "نمونه‌کارهای وب و برنامه‌نویسی", en: "Web & Development Portfolio" },
+      portfolioTitle: { fa: "نمونه‌کارهای وب و برنامه‌نویسی", ps: "د ویب او پروګرام جوړونې نمونه کارونه", en: "Web & Development Portfolio" },
       portfolioSubtitle: {
         fa: "وب‌سایت‌ها و پروژه‌هایی که ساخته‌ایم",
+        ps: "هغه ویب پاڼې او پروژې چې موږ جوړې کړې دي",
         en: "Websites and projects we have built"
       },
       members: [
         {
-          name: { fa: "", en: "" },
-          role: { fa: "مؤسس و توسعه‌دهنده وب", en: "Founder & Web Developer" },
+          name: { fa: "", ps: "", en: "" },
+          role: { fa: "مؤسس و توسعه‌دهنده وب", ps: "بنسټګر او ویب پراختیاکوونکی", en: "Founder & Web Developer" },
           photo: "",
           initials: ""
         },
         {
-          name: { fa: "", en: "" },
-          role: { fa: "برنامه‌نویس بک‌اند", en: "Back-End Developer" },
+          name: { fa: "", ps: "", en: "" },
+          role: { fa: "برنامه‌نویس بک‌اند", ps: "د بک اېنډ پروګرامر", en: "Back-End Developer" },
           photo: "",
           initials: ""
         },
         {
-          name: { fa: "", en: "" },
-          role: { fa: "برنامه‌نویس بک‌اند", en: "Back-End Developer" },
+          name: { fa: "", ps: "", en: "" },
+          role: { fa: "برنامه‌نویس بک‌اند", ps: "د بک اېنډ پروګرامر", en: "Back-End Developer" },
           photo: "",
           initials: ""
         }
       ],
       projects: [
         {
-          category: { fa: "طراحی وب‌سایت", en: "Web Design" },
-          title: { fa: "وب‌سایت مدرن و ریسپانسیو", en: "Modern Responsive Websites" },
+          category: { fa: "طراحی وب‌سایت", ps: "د ویب ډیزاین", en: "Web Design" },
+          title: { fa: "وب‌سایت مدرن و ریسپانسیو", ps: "عصري او ریسپانسیو ویب پاڼه", en: "Modern Responsive Websites" },
           description: {
             fa: "صفحات سریع و تمیز با HTML، CSS و JavaScript، سازگار با موبایل و آماده انتشار.",
+            ps: "چټکې او پاکې پاڼې د HTML، CSS او JavaScript سره، له موبایل سره برابرې او د خپرېدو لپاره چمتو.",
             en: "Fast, clean pages built with HTML, CSS, and JavaScript — mobile-friendly and ready to launch."
           },
           image: "",
           video: "",
           websiteUrl: "https://github.com/zen-team",
-          linkLabel: { fa: "مشاهده در گیت‌هاب ↗", en: "View on GitHub ↗" }
+          linkLabel: { fa: "مشاهده در گیت‌هاب ↗", ps: "په ګیټ هب کې یې وګورئ ↗", en: "View on GitHub ↗" }
         },
         {
-          category: { fa: "برنامه‌نویسی", en: "Development" },
-          title: { fa: "پروژه‌های اختصاصی و اتصال API", en: "Custom Projects & API Integrations" },
+          category: { fa: "برنامه‌نویسی", ps: "پروګرام جوړونه", en: "Development" },
+          title: { fa: "پروژه‌های اختصاصی و اتصال API", ps: "ځانګړې پروژې او د API نښلول", en: "Custom Projects & API Integrations" },
           description: {
             fa: "پیاده‌سازی منطق بک‌اند، اتصال سرویس‌ها و ساخت ابزارهای تعاملی وب برای کسب‌وکار شما.",
+            ps: "د بک اېنډ منطق پلي کول، د خدمتونو نښلول او ستاسو د سوداګرۍ لپاره متقابل ویب وسایل جوړول.",
             en: "Back-end logic, service integrations, and interactive web tools built for your business."
           },
           image: "",
@@ -225,96 +170,97 @@ window.ZEN_DATA = {
   // مراحل همکاری (بخش «روند همکاری»)
   process: [
     {
-      title: { fa: "گفتگو و بررسی نیاز", en: "Discovery Call" },
+      title: { fa: "گفتگو و بررسی نیاز", ps: "خبرې او د اړتیا کتنه", en: "Discovery Call" },
       text: {
         fa: "درباره هدف، مخاطب و بودجه پروژه صحبت می‌کنیم و بهترین راه را پیشنهاد می‌دهیم.",
+        ps: "د پروژې د موخې، مخاطبانو او بودیجې په اړه خبرې کوو او غوره لاره وړاندیز کوو.",
         en: "We talk through your goals, audience, and budget, and suggest the best approach."
       }
     },
     {
-      title: { fa: "پیشنهاد و قیمت", en: "Proposal & Quote" },
+      title: { fa: "پیشنهاد و قیمت", ps: "وړاندیز او بیه", en: "Proposal & Quote" },
       text: {
         fa: "زمان‌بندی و هزینه دقیق را پیش از شروع کار شفاف اعلام می‌کنیم.",
+        ps: "د کار له پیله مخکې مهالوېش او دقیقه بیه په روښانه توګه اعلانوو.",
         en: "You get a clear timeline and exact price before any work begins."
       }
     },
     {
-      title: { fa: "تولید و اجرا", en: "Production" },
+      title: { fa: "تولید و اجرا", ps: "جوړول او پلي کول", en: "Production" },
       text: {
         fa: "تیم مربوطه پروژه را می‌سازد و نسخه اولیه را برای بازبینی می‌فرستد.",
+        ps: "اړوند ټیم پروژه جوړوي او لومړنۍ بڼه یې کتنې ته درلېږي.",
         en: "The right team builds your project and sends a first version for review."
       }
     },
     {
-      title: { fa: "بازبینی و تحویل", en: "Review & Delivery" },
+      title: { fa: "بازبینی و تحویل", ps: "کتنه او سپارل", en: "Review & Delivery" },
       text: {
         fa: "پس از اعمال اصلاحات، فایل یا وب‌سایت نهایی را تحویل می‌دهیم.",
+        ps: "د سمونونو له پلي کولو وروسته، وروستی فایل یا ویب پاڼه درسپارو.",
         en: "After your revisions, we deliver the final file or launch the website."
       }
     }
   ],
 
   // تعرفه‌ها: سه پکیج Pro، Max و Ultra.
-  // قیمت را در price بنویسید (مثال: fa: "۲,۰۰۰,۰۰۰ تومان", en: "2,000,000 Toman").
+  // قیمت را در price بنویسید (مثال: fa: "۲,۰۰۰,۰۰۰ افغانی", ps: "۲,۰۰۰,۰۰۰ افغانۍ", en: "2,000,000 AFN").
   // اگر price خالی بماند، روی سایت «استعلام قیمت» نشان داده می‌شود.
   // included: false یعنی آن مورد در این پکیج نیست (کم‌رنگ با خط تیره نشان داده می‌شود).
   // featured: true کارت را به‌عنوان «پیشنهاد ما» برجسته می‌کند.
   pricingHighlights: [
-    { icon: "check", text: { fa: "قیمت مشخص پیش از شروع کار", en: "Clear price before we start" } },
-    { icon: "layers", text: { fa: "سه تیم تخصصی در یک پکیج", en: "Three specialist teams in one plan" } },
-    { icon: "chat", text: { fa: "ارتباط مستقیم با تیم", en: "Direct contact with the team" } }
+    { icon: "check", text: { fa: "قیمت مشخص پیش از شروع کار", ps: "د کار له پیله مخکې ټاکلې بیه", en: "Clear price before we start" } },
+    { icon: "layers", text: { fa: "تدوین و وب در یک پکیج", ps: "ایډیټ او ویب په یوه کڅوړه کې", en: "Editing and web in one plan" } },
+    { icon: "chat", text: { fa: "ارتباط مستقیم با تیم", ps: "له ټیم سره مستقیمه اړیکه", en: "Direct contact with the team" } }
   ],
 
   pricing: [
     {
       id: "pro",
-      name: { fa: "Pro", en: "Pro" },
-      tagline: { fa: "برای شروع یک حضور حرفه‌ای.", en: "A professional start online." },
-      price: { fa: "", en: "" },
-      unit: { fa: "ماهانه", en: "/month" },
+      name: { fa: "Pro", ps: "Pro", en: "Pro" },
+      tagline: { fa: "برای شروع یک حضور حرفه‌ای.", ps: "د مسلکي شتون د پیل لپاره.", en: "A professional start online." },
+      price: { fa: "", ps: "", en: "" },
+      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/month" },
       featured: false,
       features: [
-        { included: true, text: { fa: "۴ ریلز تدوین‌شده در ماه", en: "4 edited reels per month" } },
-        { included: true, text: { fa: "زیرنویس و صداگذاری", en: "Captions & sound design" } },
-        { included: true, text: { fa: "۱ ویدیوی معرفی ابزار یا ایجنت AI", en: "1 AI tool / agent showcase video" } },
-        { included: true, text: { fa: "ایده‌پردازی و سناریو", en: "Ideas & scripts" } },
-        { included: false, text: { fa: "موشن‌گرافیک و اصلاح رنگ", en: "Motion graphics & color grading" } },
-        { included: false, text: { fa: "طراحی وب‌سایت", en: "Website design" } },
-        { included: false, text: { fa: "پشتیبانی اولویت‌دار", en: "Priority support" } }
+        { included: true, text: { fa: "۴ ریلز تدوین‌شده در ماه", ps: "په میاشت کې ۴ ایډیټ شوي ریلز", en: "4 edited reels per month" } },
+        { included: true, text: { fa: "زیرنویس و صداگذاری", ps: "سب ټایټل او غږ ورکول", en: "Captions & sound design" } },
+        { included: true, text: { fa: "ایده‌پردازی و سناریو", ps: "مفکوره او سناریو", en: "Ideas & scripts" } },
+        { included: false, text: { fa: "موشن‌گرافیک و اصلاح رنگ", ps: "موشن ګرافیک او رنګ سمول", en: "Motion graphics & color grading" } },
+        { included: false, text: { fa: "طراحی وب‌سایت", ps: "د ویب پاڼې ډیزاین", en: "Website design" } },
+        { included: false, text: { fa: "پشتیبانی اولویت‌دار", ps: "لومړیتوب لرونکی ملاتړ", en: "Priority support" } }
       ]
     },
     {
       id: "max",
-      name: { fa: "Max", en: "Max" },
-      tagline: { fa: "محتوا، موشن و وب‌سایت با هم.", en: "Content, motion, and a website together." },
-      price: { fa: "", en: "" },
-      unit: { fa: "ماهانه", en: "/month" },
+      name: { fa: "Max", ps: "Max", en: "Max" },
+      tagline: { fa: "محتوا، موشن و وب‌سایت با هم.", ps: "منځپانګه، موشن او ویب پاڼه یوځای.", en: "Content, motion, and a website together." },
+      price: { fa: "", ps: "", en: "" },
+      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/month" },
       featured: true,
       features: [
-        { included: true, text: { fa: "۸ ریلز تدوین‌شده در ماه", en: "8 edited reels per month" } },
-        { included: true, text: { fa: "زیرنویس و صداگذاری", en: "Captions & sound design" } },
-        { included: true, text: { fa: "موشن‌گرافیک و اصلاح رنگ", en: "Motion graphics & color grading" } },
-        { included: true, text: { fa: "۲ ویدیوی معرفی ابزار یا ایجنت AI", en: "2 AI tool / agent showcase videos" } },
-        { included: true, text: { fa: "ایده‌پردازی و سناریو", en: "Ideas & scripts" } },
-        { included: true, text: { fa: "وب‌سایت معرفی (لندینگ)", en: "Landing page website" } },
-        { included: false, text: { fa: "پشتیبانی اولویت‌دار", en: "Priority support" } }
+        { included: true, text: { fa: "۸ ریلز تدوین‌شده در ماه", ps: "په میاشت کې ۸ ایډیټ شوي ریلز", en: "8 edited reels per month" } },
+        { included: true, text: { fa: "زیرنویس و صداگذاری", ps: "سب ټایټل او غږ ورکول", en: "Captions & sound design" } },
+        { included: true, text: { fa: "موشن‌گرافیک و اصلاح رنگ", ps: "موشن ګرافیک او رنګ سمول", en: "Motion graphics & color grading" } },
+        { included: true, text: { fa: "ایده‌پردازی و سناریو", ps: "مفکوره او سناریو", en: "Ideas & scripts" } },
+        { included: true, text: { fa: "وب‌سایت معرفی (لندینگ)", ps: "معرفي ویب پاڼه (لنډینګ)", en: "Landing page website" } },
+        { included: false, text: { fa: "پشتیبانی اولویت‌دار", ps: "لومړیتوب لرونکی ملاتړ", en: "Priority support" } }
       ]
     },
     {
       id: "ultra",
-      name: { fa: "Ultra", en: "Ultra" },
-      tagline: { fa: "همه خدمات ZEN برای برندهای بزرگ‌تر.", en: "Every ZEN service for growing brands." },
-      price: { fa: "", en: "" },
-      unit: { fa: "ماهانه", en: "/month" },
+      name: { fa: "Ultra", ps: "Ultra", en: "Ultra" },
+      tagline: { fa: "همه خدمات ZEN برای برندهای بزرگ‌تر.", ps: "د ZEN ټول خدمتونه د لویو برنډونو لپاره.", en: "Every ZEN service for growing brands." },
+      price: { fa: "", ps: "", en: "" },
+      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/month" },
       featured: false,
       features: [
-        { included: true, text: { fa: "۱۵ ریلز تدوین‌شده در ماه", en: "15 edited reels per month" } },
-        { included: true, text: { fa: "زیرنویس و صداگذاری", en: "Captions & sound design" } },
-        { included: true, text: { fa: "موشن‌گرافیک و اصلاح رنگ", en: "Motion graphics & color grading" } },
-        { included: true, text: { fa: "۴ ویدیوی معرفی ابزار یا ایجنت AI", en: "4 AI tool / agent showcase videos" } },
-        { included: true, text: { fa: "وب‌سایت اختصاصی دوزبانه", en: "Custom bilingual website" } },
-        { included: true, text: { fa: "بک‌اند و اتصال API", en: "Back-end & API integrations" } },
-        { included: true, text: { fa: "پشتیبانی اولویت‌دار", en: "Priority support" } }
+        { included: true, text: { fa: "۱۵ ریلز تدوین‌شده در ماه", ps: "په میاشت کې ۱۵ ایډیټ شوي ریلز", en: "15 edited reels per month" } },
+        { included: true, text: { fa: "زیرنویس و صداگذاری", ps: "سب ټایټل او غږ ورکول", en: "Captions & sound design" } },
+        { included: true, text: { fa: "موشن‌گرافیک و اصلاح رنگ", ps: "موشن ګرافیک او رنګ سمول", en: "Motion graphics & color grading" } },
+        { included: true, text: { fa: "وب‌سایت اختصاصی چندزبانه", ps: "ځانګړې څو ژبې ویب پاڼه", en: "Custom multilingual website" } },
+        { included: true, text: { fa: "بک‌اند و اتصال API", ps: "بک اېنډ او د API نښلول", en: "Back-end & API integrations" } },
+        { included: true, text: { fa: "پشتیبانی اولویت‌دار", ps: "لومړیتوب لرونکی ملاتړ", en: "Priority support" } }
       ]
     }
   ]

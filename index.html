@@ -1,26 +1,45 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa-AF" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="تیم ZEN — معرفی ایجنت‌های هوش مصنوعی در اینستاگرام، تدوین ویدیو و طراحی وب‌سایت. اعضای تیم، نمونه‌کارها و تعرفه‌ها.">
+  <meta name="description" content="تیم ZEN — تدوین ویدیو، موشن‌گرافیک و طراحی وب‌سایت. اعضای تیم، نمونه‌کارها و تعرفه‌ها.">
   <meta name="theme-color" content="#0A291E">
   <title>Zen AI Studio</title>
+  <meta name="claude:search" content="A bilingual portfolio website for a creative studio offering video editing, motion graphics and web development. Visitors browse services, team members, portfolio pieces, a four-step process and three pricing plans, then send an order message. Dark green design with animated light ribbons, scroll reveals and a Dari, Pashto and English language switch.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A291E'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%237FC7A1'/%3E%3C/svg%3E">
   <script>
     try {
-      if (localStorage.getItem("zen_site_lang") === "en") {
+      var savedLang = localStorage.getItem("zen_site_lang");
+      if (savedLang === "en") {
         document.documentElement.lang = "en";
         document.documentElement.dir = "ltr";
+      } else if (savedLang === "ps") {
+        document.documentElement.lang = "ps";
+        document.documentElement.dir = "rtl";
       }
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="zen-mark" viewBox="0 0 24 24">
+      <path d="M7.2 5.5 2.6 12l4.6 6.5M16.8 5.5l4.6 6.5-4.6 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9.6 7.6v8.8l7-4.4z" fill="currentColor"/>
+    </symbol>
+    <symbol id="emb-edit" viewBox="0 0 24 24">
+      <path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/>
+    </symbol>
+    <symbol id="emb-dev" viewBox="0 0 24 24">
+      <path d="M8 6.5 2.8 12 8 17.5M16 6.5l5.2 5.5-5.2 5.5M13.6 4.5l-3.2 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
   <a class="skip-link" href="#main" data-i18n="skipLink">پرش به محتوا</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -28,7 +47,7 @@
   <div class="header-wrap" id="header-wrap">
     <header class="header">
       <a href="#top" class="brand" aria-label="Zen AI Studio">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#zen-mark"></use></svg></span>
         <span class="brand-text">Zen<span>AI Studio</span></span>
       </a>
 
@@ -42,7 +61,11 @@
       </nav>
 
       <div class="header-actions">
-        <button class="lang-btn" id="lang-toggle" type="button">EN</button>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-lang="fa" lang="fa-AF" aria-pressed="true">دری</button>
+          <button class="lang-btn" type="button" data-lang="ps" lang="ps" aria-pressed="false">پښتو</button>
+          <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
         <a href="#contact" class="btn btn-mint btn-sm header-cta" data-i18n="headerCta">سفارش پروژه</a>
         <button class="menu-btn" id="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav">
           <span></span><span></span>
@@ -54,10 +77,16 @@
   <main id="main">
     <!-- ============ Hero ============ -->
     <section class="hero" id="top">
+      <div class="hero-shutter" aria-hidden="true"><span></span><span></span></div>
       <div class="hero-bg" aria-hidden="true">
         <div class="hero-glow g1"></div>
         <div class="hero-glow g2"></div>
         <div class="hero-lines"></div>
+        <div class="hero-split">
+          <div class="split-film"></div>
+          <div class="split-code"></div>
+          <span class="hero-seam"></span>
+        </div>
       </div>
 
       <div class="container hero-inner">
@@ -77,45 +106,61 @@
           <dl class="hero-stats" id="hero-stats"></dl>
         </div>
 
-        <div class="hero-visual" id="hero-visual" aria-hidden="true">
-          <div class="mock-browser layer" data-depth="0.4">
-            <div class="mock-browser-bar"><i></i><i></i><i></i><span>zen-studio.com</span></div>
-            <div class="mock-browser-body">
-              <div class="sk sk-nav"></div>
-              <div class="sk sk-title"></div>
-              <div class="sk sk-line"></div>
-              <div class="sk sk-line short"></div>
-              <div class="sk-row"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+        <div class="hero-visual stage" id="hero-visual" aria-hidden="true">
+          <div class="stage-orbit layer" data-depth="0.25">
+            <svg class="orbit" viewBox="0 0 400 400">
+              <circle class="ring-film" cx="200" cy="200" r="188"/>
+              <circle class="ring-code" cx="200" cy="200" r="152"/>
+              <circle class="ring-core" cx="200" cy="200" r="116"/>
+            </svg>
+            <span class="orbit-spin spin-a"><i></i></span>
+            <span class="orbit-spin spin-b"><i></i></span>
+          </div>
+
+          <div class="stage-emblem layer" data-depth="0.5">
+            <svg viewBox="0 0 24 24"><use href="#zen-mark"></use></svg>
+          </div>
+
+          <div class="stage-card card-edit layer" data-depth="0.9">
+            <div class="card-bar">
+              <span class="rec"></span>
+              <span class="tc" data-timecode>00:00:00:00</span>
+              <b>Video Edit</b>
+            </div>
+            <div class="card-screen" data-hero-media data-team="editors">
+              <span class="screen-play"></span>
+              <span class="screen-caption"><span class="phone-chip">45s</span><span data-i18n="phoneEditors">تدوین با ریتم سریع</span></span>
+            </div>
+            <div class="card-track">
+              <i></i><i></i><i></i><i></i>
+              <span class="card-playhead"></span>
             </div>
           </div>
 
-          <div class="mock-phone phone-a layer" data-depth="1" data-team="agents">
-            <div class="phone-screen">
-              <div class="phone-story"><i></i><i></i><i></i></div>
-              <div class="phone-center"><span class="phone-icon">✦</span><b>AI Agents</b></div>
-              <div class="phone-caption"><span class="phone-chip">Reel</span><span data-i18n="phoneAgents">معرفی ایجنت جدید</span></div>
+          <div class="stage-card card-dev layer" data-depth="1.15">
+            <div class="card-bar">
+              <i></i><i></i><i></i>
+              <span>zen-studio.com</span>
+            </div>
+            <div class="card-code">
+              <span class="code-line"><span class="k">const</span> zen = <span class="k">studio</span>({</span>
+              <span class="code-line">  edit: <span class="s">"cinematic"</span>,</span>
+              <span class="code-line">  web: <span class="s">"responsive"</span></span>
+              <span class="code-line">});</span>
+              <span class="code-line">zen.<span class="k">launch</span>()<span class="caret"></span></span>
             </div>
           </div>
 
-          <div class="mock-phone phone-b layer" data-depth="0.7" data-team="editors">
-            <div class="phone-screen">
-              <div class="phone-story"><i></i><i></i><i></i></div>
-              <div class="phone-center"><span class="phone-icon">▶</span><b>Video Edit</b></div>
-              <div class="phone-caption"><span class="phone-chip">45s</span><span data-i18n="phoneEditors">تدوین با ریتم سریع</span></div>
-            </div>
-          </div>
-
-          <div class="float-chip chip-1 layer" data-depth="1.3"><i>✦</i> AI Agents</div>
-          <div class="float-chip chip-2 layer" data-depth="1.1"><i>◐</i> Color Grading</div>
-          <div class="float-chip chip-3 layer" data-depth="1.5"><i>&lt;/&gt;</i> Web Dev</div>
+          <div class="stage-chip chip-grade layer" data-depth="1.5"><i>&#9680;</i> Color Grading</div>
+          <div class="stage-chip chip-web layer" data-depth="1.7"><i>&lt;/&gt;</i> Web Dev</div>
         </div>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <div class="marquee-group"><span>AI Agents</span><i>✦</i><span>Instagram Reels</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Motion Graphics</span><i>✦</i><span>Color Grading</span><i>✦</i><span>Web Design</span><i>✦</i><span>Development</span><i>✦</i></div>
-        <div class="marquee-group"><span>AI Agents</span><i>✦</i><span>Instagram Reels</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Motion Graphics</span><i>✦</i><span>Color Grading</span><i>✦</i><span>Web Design</span><i>✦</i><span>Development</span><i>✦</i></div>
+        <div class="marquee-group"><span>Instagram Reels</span><i class="mq-edit"></i><span>Video Editing</span><i class="mq-dev"></i><span>Motion Graphics</span><i class="mq-edit"></i><span>Color Grading</span><i class="mq-dev"></i><span>Web Design</span><i class="mq-edit"></i><span>Development</span><i class="mq-dev"></i></div>
+        <div class="marquee-group"><span>Instagram Reels</span><i class="mq-edit"></i><span>Video Editing</span><i class="mq-dev"></i><span>Motion Graphics</span><i class="mq-edit"></i><span>Color Grading</span><i class="mq-dev"></i><span>Web Design</span><i class="mq-edit"></i><span>Development</span><i class="mq-dev"></i></div>
       </div>
     </div>
 
@@ -124,8 +169,8 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="servicesEyebrow">خدمات ما</span></span>
-          <h2 data-i18n="servicesHeading">سه تیم تخصصی، یک استودیو</h2>
-          <p data-i18n="servicesDesc">از معرفی جدیدترین ایجنت‌های هوش مصنوعی تا تدوین ریلز و ساخت وب‌سایت؛ هر کاری که برای دیده‌شدن برند شما لازم است، زیر یک سقف.</p>
+          <h2 data-i18n="servicesHeading">دو تیم تخصصی، یک استودیو</h2>
+          <p data-i18n="servicesDesc">از تدوین ریلز و موشن‌گرافیک تا طراحی و ساخت وب‌سایت؛ هر کاری که برای دیده‌شدن برند شما لازم است، زیر یک سقف.</p>
         </div>
 
         <div class="bento" id="services-bento"></div>
@@ -248,10 +293,10 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="#top" class="brand">
-            <span class="brand-mark" aria-hidden="true"><span></span></span>
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#zen-mark"></use></svg></span>
             <span class="brand-text">Zen<span>AI Studio</span></span>
           </a>
-          <p data-i18n="footerTagline">ایجنت‌های هوش مصنوعی، تدوین ویدیو و طراحی وب — در یک تیم.</p>
+          <p data-i18n="footerTagline">تدوین ویدیو، موشن‌گرافیک و طراحی وب — در یک تیم.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <a href="#services" data-i18n="navServices">خدمات</a>
@@ -285,5 +330,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>
