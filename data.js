@@ -14,10 +14,10 @@ window.ZEN_DATA = {
   },
 
   contact: {
-    whatsappNumber: "989120000000",
-    email: "hello@zen-studio.example",
-    instagram: "https://instagram.com/zen.team",
-    github: "https://github.com/zen-team"
+    whatsappNumber: "93744691674",
+    email: "ehsanqasimi238@gmail.com",
+    instagram: "https://www.instagram.com/zen_ai_studio8",
+    github: "https://github.com/zen-034"
   },
 
   aboutCards: [
@@ -57,21 +57,32 @@ window.ZEN_DATA = {
       },
       members: [
         {
-          name: { fa: "", ps: "", en: "" },
-          role: { fa: "تدوینگر ارشد ریلز", ps: "د ریلز مشر ایډیټر", en: "Lead Reels Editor" },
-          photo: "",
+          name: { fa: "احمد شاه روحانی", ps: "احمد شاه روحاني", en: "Ahmad Shah Rohani" },
+          role: { fa: "تدوینگر حرفه‌ای", ps: "مسلکي ایډیټر", en: "Pro-Level Video Editor" },
+          experience: { fa: "۲ سال تجربه", ps: "۲ کاله تجربه", en: "2 years experience" },
+          skills: ["Premiere Pro", "After Effects", "Claude", "Higgsfield AI"],
+          photo: "media/team/ahmad-shah-rohani.webp",
           initials: ""
         },
         {
-          name: { fa: "", ps: "", en: "" },
-          role: { fa: "طراح موشن‌گرافیک", ps: "د موشن ګرافیک ډیزاینر", en: "Motion Graphics Designer" },
-          photo: "",
+          name: { fa: "سجاد مرادی", ps: "سجاد مرادي", en: "Sajjad Moradi" },
+          role: { fa: "فیلمبردار و عکاس", ps: "فلم اخیستونکی او عکاس", en: "Videographer & Photographer" },
+          experience: { fa: "۲ سال تجربه", ps: "۲ کاله تجربه", en: "2 years experience" },
+          skills: [
+            { fa: "فیلمبرداری", ps: "فلم اخیستنه", en: "Filming" },
+            { fa: "عکاسی", ps: "عکاسي", en: "Photography" },
+            { fa: "تدوین", ps: "ایډیټ", en: "Editing" },
+            { fa: "گرافیک دیزاین", ps: "ګرافیک ډیزاین", en: "Graphic Design" }
+          ],
+          photo: "media/team/sajjad-moradi.webp",
           initials: ""
         },
         {
-          name: { fa: "", ps: "", en: "" },
-          role: { fa: "تدوینگر ویدیوهای کوتاه و صداگذاری", ps: "د لنډو ویډیوګانو او غږ ایډیټر", en: "Short-Form & Sound Editor" },
-          photo: "",
+          name: { fa: "کامران افضلی", ps: "کامران افضلي", en: "Kamran Afzali" },
+          role: { fa: "تدوینگر پایه دوم و طراح گرافیک", ps: "دوهمه درجه ایډیټر او ګرافیک ډیزاینر", en: "Level-2 Editor & Graphic Designer" },
+          experience: { fa: "۱ سال تجربه", ps: "۱ کال تجربه", en: "1 year experience" },
+          skills: ["Alight Motion", "CapCut", "Canva", "Photoshop", "Illustrator"],
+          photo: "media/team/kamran-afzali.webp",
           initials: ""
         }
       ],
@@ -119,21 +130,19 @@ window.ZEN_DATA = {
       },
       members: [
         {
-          name: { fa: "", ps: "", en: "" },
-          role: { fa: "مؤسس و توسعه‌دهنده وب", ps: "بنسټګر او ویب پراختیاکوونکی", en: "Founder & Web Developer" },
-          photo: "",
+          name: { fa: "شمسیه محمدی", ps: "شمسیه محمدي", en: "Shamsia Mohammadi" },
+          role: { fa: "مهندس نرم‌افزار و برنامه‌نویس بک‌اند", ps: "سافټویر انجنیره او بک اېنډ پراختیاکوونکې", en: "Software Engineer & Backend Developer" },
+          experience: { fa: "+۴ سال تجربه", ps: "+۴ کاله تجربه", en: "4+ years experience" },
+          skills: ["Python", "Django", "DRF", "PostgreSQL", "React"],
+          photo: "media/team/shamsia-mohammadi.webp",
           initials: ""
         },
         {
-          name: { fa: "", ps: "", en: "" },
-          role: { fa: "برنامه‌نویس بک‌اند", ps: "د بک اېنډ پروګرامر", en: "Back-End Developer" },
-          photo: "",
-          initials: ""
-        },
-        {
-          name: { fa: "", ps: "", en: "" },
-          role: { fa: "برنامه‌نویس بک‌اند", ps: "د بک اېنډ پروګرامر", en: "Back-End Developer" },
-          photo: "",
+          name: { fa: "امین میرزایی", ps: "امین میرزايي", en: "Amin Mirzaie" },
+          role: { fa: "مهندس نرم‌افزار و برنامه‌نویس بک‌اند", ps: "سافټویر انجنیر او بک اېنډ پراختیاکوونکی", en: "Software Engineer & Backend Developer" },
+          experience: { fa: "+۲ سال تجربه", ps: "+۲ کاله تجربه", en: "2+ years experience" },
+          skills: ["Python", "PHP", "SQL", "JavaScript", "Java"],
+          photo: "media/team/amin-mirzaie.jpg",
           initials: ""
         }
       ],
@@ -148,7 +157,7 @@ window.ZEN_DATA = {
           },
           image: "",
           video: "",
-          websiteUrl: "https://github.com/zen-team",
+          websiteUrl: "https://github.com/zen-034/zen-website",
           linkLabel: { fa: "مشاهده در گیت‌هاب ↗", ps: "په ګیټ هب کې یې وګورئ ↗", en: "View on GitHub ↗" }
         },
         {

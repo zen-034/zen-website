@@ -796,6 +796,14 @@
     // Until real names are added, the role is shown as the heading.
     if (name) info.append(el("h3", "", name), el("p", "", role));
     else info.appendChild(el("h3", "", role));
+    const experience = t(member.experience);
+    if (experience) info.appendChild(el("span", "member-exp", experience));
+    const skills = (member.skills || []).map((skill) => t(skill)).filter(Boolean);
+    if (skills.length) {
+      const list = el("ul", "member-skills");
+      skills.forEach((skill) => list.appendChild(el("li", "", skill)));
+      info.appendChild(list);
+    }
     card.appendChild(info);
     return card;
   }

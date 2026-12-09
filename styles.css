@@ -3220,3 +3220,74 @@ main { counter-reset: zen-sec; }
   .tabs-indicator,
   .rail-pointer { transition: none; }
 }
+
+/* ---------- Team member profiles ---------- */
+.members {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+  justify-content: center;
+}
+
+.member { aspect-ratio: 4 / 5; }
+
+.member img { object-position: center 18%; }
+
+.member-info {
+  padding: 4.5rem 1.3rem 1.2rem;
+  background: linear-gradient(180deg, transparent, rgba(7, 31, 22, 0.78) 32%, rgba(7, 31, 22, 0.96) 70%);
+}
+
+.member-info p { line-height: 1.5; }
+
+.member-exp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.55rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(127, 199, 161, 0.12);
+  color: var(--cream);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.member-exp::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint-green);
+  box-shadow: 0 0 8px rgba(127, 199, 161, 0.8);
+}
+
+.member-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-skills li {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 41, 30, 0.7);
+  color: var(--gray-green);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.member:hover .member-skills li {
+  color: var(--cream);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 600px) {
+  .members { grid-template-columns: minmax(0, 400px); }
+  .member { aspect-ratio: 4 / 5; }
+}
