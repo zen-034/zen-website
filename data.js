@@ -20,6 +20,21 @@ window.ZEN_DATA = {
     github: "https://github.com/zen-034"
   },
 
+  founders: [
+    {
+      name: { fa: "", ps: "", en: "" },
+      role: { fa: "هم‌بنیان‌گذار ZEN", ps: "د ZEN شریک بنسټګر", en: "Co-Founder, ZEN" },
+      bio: { fa: "", ps: "", en: "" },
+      photo: ""
+    },
+    {
+      name: { fa: "", ps: "", en: "" },
+      role: { fa: "هم‌بنیان‌گذار ZEN", ps: "د ZEN شریک بنسټګر", en: "Co-Founder, ZEN" },
+      bio: { fa: "", ps: "", en: "" },
+      photo: ""
+    }
+  ],
+
   aboutCards: [
     {
       title: { fa: "تدوین و تولید محتوا", ps: "ایډیټ او د منځپانګې جوړول", en: "Video Editing & Content" },
@@ -88,27 +103,94 @@ window.ZEN_DATA = {
       ],
       projects: [
         {
-          category: { fa: "تدوین ریلز", ps: "د ریلز ایډیټ", en: "Reels Editing" },
-          title: { fa: "تدوین ریلز جذاب با ریتم سریع", ps: "په چټک ریتم زړه راښکونکی ریلز ایډیټ", en: "Fast-Paced Reels Edit" },
+          category: { fa: "ریلز آموزشی", ps: "زده کړیز ریلز", en: "Educational Reel" },
+          title: { fa: "ریلز آموزشی با نور نئون", ps: "د نیون رڼا سره زده کړیز ریلز", en: "Neon-Lit Educational Reel" },
           description: {
-            fa: "ریلز ۴۵ ثانیه‌ای با کات‌های دقیق، صداگذاری حرفه‌ای و جذب مخاطب در سه ثانیه اول.",
-            ps: "۴۵ ثانیه‌یي ریلز له دقیقو کټونو، مسلکي غږ ورکولو او په لومړیو درېیو ثانیو کې د لیدونکي له راښکلو سره.",
-            en: "A 45-second reel with tight cuts, polished sound design, and a strong 3-second hook."
+            fa: "ریلز آموزشی با نورپردازی صورتی و آبی و ریتمی که مخاطب را تا آخر نگه می‌دارد.",
+            ps: "زده کړیز ریلز له ګلابي او آبي رڼا او داسې ریتم سره چې لیدونکی تر پایه ساتي.",
+            en: "An educational reel with pink-and-blue lighting and pacing that keeps viewers watching to the end."
           },
           image: "",
-          video: "media/editors/sample-reel.mp4",
+          plan: "ultra",
+          video: "media/editors/reel-05.mp4",
           websiteUrl: ""
         },
         {
-          category: { fa: "موشن‌گرافیک", ps: "موشن ګرافیک", en: "Motion Graphics" },
-          title: { fa: "زیرنویس متحرک و موشن ریلز", ps: "خوځنده سب ټایټل او موشن ریلز", en: "Motion Captions & Visual Polish" },
+          category: { fa: "مصاحبه و گفتگو", ps: "مرکه او خبرې", en: "Interview" },
+          title: { fa: "ویدیوی گفتگو با نور نئون", ps: "د نیون رڼا سره د خبرو ویډیو", en: "Neon-Lit Interview Video" },
           description: {
-            fa: "انیمیشن متن، ترنزیشن‌های تمیز و اصلاح رنگ سینمایی برای ویدیوهای اینستاگرام.",
-            ps: "د متن انیمېشن، پاک ټرانزیشنونه او د انسټاګرام ویډیوګانو لپاره سینمایي رنګ سمول.",
-            en: "Animated captions, clean transitions, and cinematic color grading for Instagram videos."
+            fa: "ویدیوی گفتگو جلوی دوربین با نورپردازی نئون، صدای تمیز و کات‌های روان.",
+            ps: "د کمرې مخې ته د خبرو ویډیو له نیون رڼا، پاک غږ او روانو کټونو سره.",
+            en: "An on-camera conversation with neon set lighting, clean audio, and smooth cuts."
           },
           image: "",
-          video: "media/editors/sample-motion.mp4",
+          plan: "ultra",
+          video: "media/editors/reel-07.mp4",
+          websiteUrl: ""
+        },
+        {
+          category: { fa: "ویدیوی معرفی", ps: "د معرفي ویډیو", en: "Talking Head" },
+          title: { fa: "ویدیوی معرفی با نور گرم", ps: "په ګرمه رڼا د معرفي ویډیو", en: "Warm-Lit Talking-Head Video" },
+          description: {
+            fa: "ویدیوی صحبت جلوی دوربین با نور گرم، صدای تمیز و کات‌های روان برای معرفی برند.",
+            ps: "د کمرې مخې ته د خبرو ویډیو له ګرمې رڼا، پاک غږ او روانو کټونو سره د برنډ د معرفي لپاره.",
+            en: "A talking-head video with warm lighting, clean audio, and smooth cuts for brand introductions."
+          },
+          image: "",
+          plan: "max",
+          video: "media/editors/reel-04.mp4",
+          websiteUrl: ""
+        },
+        {
+          category: { fa: "زیرنویس متحرک", ps: "خوځنده سب ټایټل", en: "Animated Captions" },
+          title: { fa: "زیرنویس فارسی هایلایت‌شده", ps: "روښانه شوي فارسي سب ټایټلونه", en: "Highlighted Persian Captions" },
+          description: {
+            fa: "ویدیوی دونفره با زیرنویس فارسی هایلایت‌شده که پیام را حتی بدون صدا هم می‌رساند.",
+            ps: "دوه کسیزه ویډیو له روښانه شوو فارسي سب ټایټلونو سره چې پیغام بې غږه هم رسوي.",
+            en: "A two-person clip with highlighted Persian captions that land the message even on mute."
+          },
+          image: "",
+          plan: "pro",
+          video: "media/editors/reel-06.mp4",
+          websiteUrl: ""
+        },
+        {
+          category: { fa: "اصلاح رنگ", ps: "د رنګ سمون", en: "Color Grading" },
+          title: { fa: "اصلاح رنگ سینمایی با تُن گرم", ps: "په ګرم ټون سینمایي رنګ سمون", en: "Warm Cinematic Color Grade" },
+          description: {
+            fa: "تبدیل فوتیج خام به تصویری گرم و سینمایی با نور و کنتراست متعادل.",
+            ps: "خام فوټیج په ګرم او سینمایي انځور بدلول، له متوازنې رڼا او کنټراسټ سره.",
+            en: "Turning raw footage into a warm, cinematic look with balanced light and contrast."
+          },
+          image: "",
+          plan: "max",
+          video: "media/editors/reel-02.mp4",
+          websiteUrl: ""
+        },
+        {
+          category: { fa: "اصلاح رنگ", ps: "د رنګ سمون", en: "Color Grading" },
+          title: { fa: "اصلاح رنگ با تُن سبز", ps: "په شین ټون د رنګ سمون", en: "Moody Green Color Grade" },
+          description: {
+            fa: "مقایسه‌ی خام و نهایی با پالت سبز و حال‌وهوای سینمایی برای پیج‌های شخصی.",
+            ps: "د خام او وروستي پرتله له شین رنګ او سینمایي فضا سره، د شخصي پاڼو لپاره.",
+            en: "A raw-to-final comparison with a moody green palette and a cinematic feel for personal pages."
+          },
+          image: "",
+          plan: "max",
+          video: "media/editors/reel-03.mp4",
+          websiteUrl: ""
+        },
+        {
+          category: { fa: "تدوین ریلز", ps: "د ریلز ایډیټ", en: "Reels Editing" },
+          title: { fa: "قبل و بعد از تدوین", ps: "له ایډیټ مخکې او وروسته", en: "Before & After Edit" },
+          description: {
+            fa: "مقایسه‌ی ویدیوی خام با نسخه‌ی نهایی؛ کات‌های دقیق، اصلاح رنگ و ریتمی جذاب برای ریلز.",
+            ps: "د خام ویډیو او وروستۍ نسخې پرتله؛ دقیق کټونه، د رنګ سمون او د ریلز لپاره زړه راښکونکی ریتم.",
+            en: "Raw footage versus the final cut: tight edits, color correction, and a punchy rhythm for reels."
+          },
+          image: "",
+          plan: "pro",
+          video: "media/editors/reel-01.mp4",
           websiteUrl: ""
         }
       ]
@@ -142,7 +224,21 @@ window.ZEN_DATA = {
           role: { fa: "مهندس نرم‌افزار و برنامه‌نویس بک‌اند", ps: "سافټویر انجنیر او بک اېنډ پراختیاکوونکی", en: "Software Engineer & Backend Developer" },
           experience: { fa: "+۲ سال تجربه", ps: "+۲ کاله تجربه", en: "2+ years experience" },
           skills: ["Python", "PHP", "SQL", "JavaScript", "Java"],
-          photo: "media/team/amin-mirzaie.jpg",
+          photo: "media/team/amin-mirzaie.webp",
+          initials: ""
+        },
+        {
+          name: { fa: "عبدالهادی اشرفی", ps: "عبدالهادي اشرفي", en: "Abdulhadi Ashrafi" },
+          role: { fa: "طراح وب و برنامه‌نویس فرانت‌اند", ps: "ویب ډیزاینر او فرانټ اېنډ پراختیاکوونکی", en: "Front-End Developer & Web Designer" },
+          skills: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            { fa: "امنیت سایبری", ps: "سایبري امنیت", en: "Cyber Security" },
+            "Linux",
+            "Kali Linux"
+          ],
+          photo: "media/team/abdulhadi-ashrafi.jpg",
           initials: ""
         }
       ],
@@ -169,7 +265,7 @@ window.ZEN_DATA = {
             en: "Back-end logic, service integrations, and interactive web tools built for your business."
           },
           image: "",
-          video: "media/developers/dev-demo.mp4",
+          video: "",
           websiteUrl: ""
         }
       ]
@@ -212,14 +308,15 @@ window.ZEN_DATA = {
     }
   ],
 
-  // تعرفه‌ها: سه پکیج Pro، Max و Ultra.
-  // قیمت را در price بنویسید (مثال: fa: "۲,۰۰۰,۰۰۰ افغانی", ps: "۲,۰۰۰,۰۰۰ افغانۍ", en: "2,000,000 AFN").
-  // اگر price خالی بماند، روی سایت «استعلام قیمت» نشان داده می‌شود.
-  // included: false یعنی آن مورد در این پکیج نیست (کم‌رنگ با خط تیره نشان داده می‌شود).
-  // featured: true کارت را به‌عنوان «پیشنهاد ما» برجسته می‌کند.
+  // تعرفه‌ها: سه پکیج Pro، Max و Ultra. همه‌ی مبالغ به دلار آمریکا ($) است.
+  // parts: بخش‌های قیمت هر پکیج؛ amount عدد به دلار است و جمع کل خودکار حساب می‌شود.
+  // note: true یعنی آن مورد به‌صورت تذکر برجسته نشان داده می‌شود.
+  // featured: true کارت را به‌عنوان «پیشنهادی» برجسته می‌کند.
+  // sampleNote: توضیح بالای ویدیوهای نمونه‌ی همان پکیج.
+  // برای نمایش یک ویدیو در «نمونه خروجی هر پکیج»، در پروژه‌ها plan: "pro" یا "max" یا "ultra" بنویسید.
   pricingHighlights: [
-    { icon: "check", text: { fa: "قیمت مشخص پیش از شروع کار", ps: "د کار له پیله مخکې ټاکلې بیه", en: "Clear price before we start" } },
-    { icon: "layers", text: { fa: "تدوین و وب در یک پکیج", ps: "ایډیټ او ویب په یوه کڅوړه کې", en: "Editing and web in one plan" } },
+    { icon: "check", text: { fa: "قیمت مشخص به دلار پیش از شروع کار", ps: "د کار له پیله مخکې په ډالرو ټاکلې بیه", en: "Clear dollar price before we start" } },
+    { icon: "layers", text: { fa: "محتوا و وب‌سایت با قیمت جدا", ps: "منځپانګه او ویب پاڼه په جلا بیه", en: "Content and website priced separately" } },
     { icon: "chat", text: { fa: "ارتباط مستقیم با تیم", ps: "له ټیم سره مستقیمه اړیکه", en: "Direct contact with the team" } }
   ],
 
@@ -227,50 +324,75 @@ window.ZEN_DATA = {
     {
       id: "pro",
       name: { fa: "Pro", ps: "Pro", en: "Pro" },
-      tagline: { fa: "برای شروع یک حضور حرفه‌ای.", ps: "د مسلکي شتون د پیل لپاره.", en: "A professional start online." },
-      price: { fa: "", ps: "", en: "" },
-      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/month" },
+      tagline: { fa: "شروعی حرفه‌ای برای حضور آنلاین.", ps: "د آنلاین شتون لپاره مسلکي پیل.", en: "A professional start online." },
       featured: false,
+      parts: [
+        { label: { fa: "تولید محتوا، ادیت و فیلم‌برداری", ps: "د منځپانګې جوړول، ایډیټ او فلم اخیستل", en: "Content production, editing & filming" }, amount: 230 },
+        { label: { fa: "وب‌سایت (مجزا)", ps: "ویب پاڼه (جلا)", en: "Website (separate)" }, amount: 109 }
+      ],
       features: [
-        { included: true, text: { fa: "۴ ریلز تدوین‌شده در ماه", ps: "په میاشت کې ۴ ایډیټ شوي ریلز", en: "4 edited reels per month" } },
-        { included: true, text: { fa: "زیرنویس و صداگذاری", ps: "سب ټایټل او غږ ورکول", en: "Captions & sound design" } },
-        { included: true, text: { fa: "ایده‌پردازی و سناریو", ps: "مفکوره او سناریو", en: "Ideas & scripts" } },
-        { included: false, text: { fa: "موشن‌گرافیک و اصلاح رنگ", ps: "موشن ګرافیک او رنګ سمول", en: "Motion graphics & color grading" } },
-        { included: false, text: { fa: "طراحی وب‌سایت", ps: "د ویب پاڼې ډیزاین", en: "Website design" } },
-        { included: false, text: { fa: "پشتیبانی اولویت‌دار", ps: "لومړیتوب لرونکی ملاتړ", en: "Priority support" } }
-      ]
+        { text: { fa: "۱۰ ویدیو", ps: "۱۰ ویډیوګانې", en: "10 videos" } },
+        { text: { fa: "۱۰ اسلاید (کاروسل)", ps: "۱۰ سلایډونه (کاروسل)", en: "10 carousel slides" } },
+        { text: { fa: "ادیت با برند", ps: "له برنډ سره ایډیټ", en: "Branded editing" } },
+        { text: { fa: "زبان‌ها: دری و پشتو", ps: "ژبې: دري او پښتو", en: "Languages: Dari & Pashto" } },
+        { text: { fa: "وب‌سایت ساده", ps: "ساده ویب پاڼه", en: "Simple website" } },
+        { text: { fa: "دوربین Canon 80D", ps: "Canon 80D کمره", en: "Canon 80D camera" } },
+        { note: true, text: { fa: "هاست و دامین بر عهده مشتری", ps: "هاسټ او ډومین د پېرودونکي په غاړه", en: "Hosting & domain provided by the client" } }
+      ],
+      sampleNote: {
+        fa: "این ویدیوها در حالت Pro ساخته می‌شوند: دوربین Canon 80D، ادیت با برند و زبان‌های دری و پشتو.",
+        ps: "دا ویډیوګانې د Pro په حالت کې جوړېږي: Canon 80D کمره، له برنډ سره ایډیټ او دري او پښتو ژبې.",
+        en: "These videos are made with the Pro plan: Canon 80D camera, branded editing, Dari and Pashto."
+      }
     },
     {
       id: "max",
       name: { fa: "Max", ps: "Max", en: "Max" },
-      tagline: { fa: "محتوا، موشن و وب‌سایت با هم.", ps: "منځپانګه، موشن او ویب پاڼه یوځای.", en: "Content, motion, and a website together." },
-      price: { fa: "", ps: "", en: "" },
-      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/month" },
+      tagline: { fa: "محتوای بیشتر، سه زبان و وب‌سایت با برند.", ps: "ډېره منځپانګه، درې ژبې او له برنډ سره ویب پاڼه.", en: "More content, three languages, and a branded website." },
       featured: true,
+      parts: [
+        { label: { fa: "تجهیزات، ادیت و فیلم‌برداری", ps: "تجهیزات، ایډیټ او فلم اخیستل", en: "Equipment, editing & filming" }, amount: 390 },
+        { label: { fa: "وب‌سایت (مجزا)", ps: "ویب پاڼه (جلا)", en: "Website (separate)" }, amount: 139 }
+      ],
       features: [
-        { included: true, text: { fa: "۸ ریلز تدوین‌شده در ماه", ps: "په میاشت کې ۸ ایډیټ شوي ریلز", en: "8 edited reels per month" } },
-        { included: true, text: { fa: "زیرنویس و صداگذاری", ps: "سب ټایټل او غږ ورکول", en: "Captions & sound design" } },
-        { included: true, text: { fa: "موشن‌گرافیک و اصلاح رنگ", ps: "موشن ګرافیک او رنګ سمول", en: "Motion graphics & color grading" } },
-        { included: true, text: { fa: "ایده‌پردازی و سناریو", ps: "مفکوره او سناریو", en: "Ideas & scripts" } },
-        { included: true, text: { fa: "وب‌سایت معرفی (لندینگ)", ps: "معرفي ویب پاڼه (لنډینګ)", en: "Landing page website" } },
-        { included: false, text: { fa: "پشتیبانی اولویت‌دار", ps: "لومړیتوب لرونکی ملاتړ", en: "Priority support" } }
-      ]
+        { text: { fa: "۱۵ ویدیو", ps: "۱۵ ویډیوګانې", en: "15 videos" } },
+        { text: { fa: "۱۵ اسلاید (کاروسل)", ps: "۱۵ سلایډونه (کاروسل)", en: "15 carousel slides" } },
+        { text: { fa: "۱۵ تریلر", ps: "۱۵ ټریلرونه", en: "15 trailers" } },
+        { text: { fa: "سه زبان (دری، پشتو، انگلیسی)", ps: "درې ژبې (دري، پښتو، انګلیسي)", en: "Three languages (Dari, Pashto, English)" } },
+        { text: { fa: "وب‌سایت با برند و دیزاین", ps: "له برنډ او ډیزاین سره ویب پاڼه", en: "Branded, custom-designed website" } },
+        { text: { fa: "دوربین Sony a7 IV و گیمبال", ps: "Sony a7 IV کمره او ګیمبال", en: "Sony a7 IV camera & gimbal" } },
+        { note: true, text: { fa: "هاست و دامین بر عهده مشتری", ps: "هاسټ او ډومین د پېرودونکي په غاړه", en: "Hosting & domain provided by the client" } }
+      ],
+      sampleNote: {
+        fa: "این ویدیوها برای حالت Max مناسب‌اند: دوربین Sony a7 IV با گیمبال، اصلاح رنگ و خروجی سه‌زبانه.",
+        ps: "دا ویډیوګانې د Max حالت لپاره مناسبې دي: Sony a7 IV کمره له ګیمبال سره، د رنګ سمون او درې ژبې پایله.",
+        en: "These videos suit the Max plan: Sony a7 IV with a gimbal, color grading, and output in three languages."
+      }
     },
     {
       id: "ultra",
       name: { fa: "Ultra", ps: "Ultra", en: "Ultra" },
-      tagline: { fa: "همه خدمات ZEN برای برندهای بزرگ‌تر.", ps: "د ZEN ټول خدمتونه د لویو برنډونو لپاره.", en: "Every ZEN service for growing brands." },
-      price: { fa: "", ps: "", en: "" },
-      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/month" },
+      tagline: { fa: "استودیو، تیم کامل و وب‌سایت سه‌بعدی.", ps: "سټوډیو، بشپړ ټیم او درې بعدي ویب پاڼه.", en: "A studio, a full crew, and a 3D website." },
       featured: false,
+      parts: [
+        { label: { fa: "تجهیزات، ادیت و فیلم‌برداری", ps: "تجهیزات، ایډیټ او فلم اخیستل", en: "Equipment, editing & filming" }, amount: 800 },
+        { label: { fa: "وب‌سایت (مجزا)", ps: "ویب پاڼه (جلا)", en: "Website (separate)" }, amount: 289 }
+      ],
       features: [
-        { included: true, text: { fa: "۱۵ ریلز تدوین‌شده در ماه", ps: "په میاشت کې ۱۵ ایډیټ شوي ریلز", en: "15 edited reels per month" } },
-        { included: true, text: { fa: "زیرنویس و صداگذاری", ps: "سب ټایټل او غږ ورکول", en: "Captions & sound design" } },
-        { included: true, text: { fa: "موشن‌گرافیک و اصلاح رنگ", ps: "موشن ګرافیک او رنګ سمول", en: "Motion graphics & color grading" } },
-        { included: true, text: { fa: "وب‌سایت اختصاصی چندزبانه", ps: "ځانګړې څو ژبې ویب پاڼه", en: "Custom multilingual website" } },
-        { included: true, text: { fa: "بک‌اند و اتصال API", ps: "بک اېنډ او د API نښلول", en: "Back-end & API integrations" } },
-        { included: true, text: { fa: "پشتیبانی اولویت‌دار", ps: "لومړیتوب لرونکی ملاتړ", en: "Priority support" } }
-      ]
+        { text: { fa: "۳۰ ویدیو", ps: "۳۰ ویډیوګانې", en: "30 videos" } },
+        { text: { fa: "۳۰ اسلاید (کاروسل)", ps: "۳۰ سلایډونه (کاروسل)", en: "30 carousel slides" } },
+        { text: { fa: "۳۰ تریلر با سبک متفاوت", ps: "په بېلابېلو سبکونو ۳۰ ټریلرونه", en: "30 trailers in different styles" } },
+        { text: { fa: "۱۵ استوری (هر سه زبان: دری، پشتو، انگلیسی)", ps: "۱۵ سټورۍ (په درې واړو ژبو: دري، پښتو، انګلیسي)", en: "15 stories (all three languages: Dari, Pashto, English)" } },
+        { text: { fa: "وب‌سایت سه‌بعدی (3D) همراه با پشتیبانی ۲۴ ساعته", ps: "درې بعدي (3D) ویب پاڼه له ۲۴ ساعته ملاتړ سره", en: "3D website with 24/7 support" } },
+        { text: { fa: "تجهیزات: دوربین Sony و Canon 80D، گیمبال و تجهیزات مکمل", ps: "تجهیزات: Sony او Canon 80D کمرې، ګیمبال او بشپړونکي تجهیزات", en: "Gear: Sony & Canon 80D cameras, gimbal, and extra equipment" } },
+        { text: { fa: "استودیو و پرسونل کامل", ps: "بشپړ سټوډیو او کارکوونکي", en: "Full studio & crew" } },
+        { note: true, text: { fa: "هاست و دامین بر عهده مشتری", ps: "هاسټ او ډومین د پېرودونکي په غاړه", en: "Hosting & domain provided by the client" } }
+      ],
+      sampleNote: {
+        fa: "این ویدیوها نمونه خروجی حالت Ultra هستند: نورپردازی استودیویی، تیم کامل و چند دوربین.",
+        ps: "دا ویډیوګانې د Ultra حالت د پایلې بېلګې دي: د سټوډیو رڼا، بشپړ ټیم او څو کمرې.",
+        en: "These videos show Ultra output: studio lighting, a full crew, and multiple cameras."
+      }
     }
   ]
 };

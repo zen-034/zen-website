@@ -16,7 +16,7 @@
   };
 
   let currentLang = getSavedLang();
-  let activeTeam = (data.teams && data.teams[0] && data.teams[0].id) || "";
+  let activeTeam = (data.teams || []).length > 1 ? "all" : (data.teams && data.teams[0] && data.teams[0].id) || "";
   let workFilter = "all";
   let statsAnimated = false;
   let lastFocusedEl = null;
@@ -60,6 +60,7 @@
       teamHeading: "آدم‌هایی که پشت هر پروژه هستند",
       tabEditors: "تیم تدوین",
       tabDevelopers: "تیم وب",
+      foundersLabel: "بنیان‌گذاران تیم",
       workEyebrow: "نمونه‌کارها",
       workHeading: "کارهایی که ساخته‌ایم",
       filterAll: "همه",
@@ -72,12 +73,20 @@
       pricingHeading: "پکیج مناسب خود را انتخاب کنید",
       pricingSubheading: "پلنی که همراه کسب‌وکار شما رشد می‌کند",
       pricingNote:
-        "قیمت نهایی بسته به جزئیات هر پروژه مشخص می‌شود. برای استعلام دقیق یا ثبت سفارش با ما در تماس باشید.",
+        "همه‌ی قیمت‌ها به دلار آمریکا ($) است. در هر سه پکیج، هاست و دامین بر عهده‌ی مشتری است. برای ثبت سفارش یا پرسش با ما در تماس باشید.",
       priceOnRequest: "استعلام قیمت",
-      recommended: "پیشنهاد ما",
+      recommended: "پیشنهادی",
       choosePlan: "انتخاب {name}",
       included: "شامل",
       notIncluded: "در این پکیج نیست",
+      totalLabel: "جمع کل",
+      seeSamples: "نمونه‌های {name} را ببینید",
+      samplesTitle: "نمونه خروجی هر پکیج",
+      samplesDesc: "ویدیوها بر اساس پکیجی که در آن ساخته می‌شوند دسته‌بندی شده‌اند.",
+      sampleOutput: "نمونه خروجی حالت {name}",
+      sampleFits: "این ویدیو در حالت {name} ساخته می‌شود",
+      samplesPrev: "ویدیوهای قبلی",
+      samplesNext: "ویدیوهای بعدی",
       planLabel: "پکیج {name}",
       ctaHeading: "پروژه بعدی‌تان را با هم بسازیم",
       ctaDesc: "ریلز، موشن یا وب‌سایت؛ ایده‌تان را بگویید تا بهترین مسیر و قیمت را پیشنهاد بدهیم.",
@@ -136,6 +145,7 @@
       teamHeading: "The people behind every project",
       tabEditors: "Editing Team",
       tabDevelopers: "Web Team",
+      foundersLabel: "Team Founders",
       workEyebrow: "Portfolio",
       workHeading: "Things we've made",
       filterAll: "All",
@@ -148,12 +158,20 @@
       pricingEyebrow: "Pricing",
       pricingHeading: "Choose the right plan to start",
       pricingSubheading: "A plan that grows with your business",
-      pricingNote: "Final prices depend on each project's details. Get in touch for an exact quote or to place an order.",
+      pricingNote: "All prices are in US dollars ($). In all three plans, hosting and domain are provided by the client. Get in touch to order or ask a question.",
       priceOnRequest: "Price on request",
       recommended: "Recommended",
       choosePlan: "Choose {name}",
       included: "Included",
       notIncluded: "not included",
+      totalLabel: "Total",
+      seeSamples: "See {name} samples",
+      samplesTitle: "Sample output for each plan",
+      samplesDesc: "Videos are grouped by the plan they are made with.",
+      sampleOutput: "Sample {name} output",
+      sampleFits: "This video is made with the {name} plan",
+      samplesPrev: "Previous videos",
+      samplesNext: "Next videos",
       planLabel: "{name} plan",
       ctaHeading: "Let's build your next project together",
       ctaDesc: "Reels, motion, or a website — tell us your idea and we'll suggest the best route and price.",
@@ -212,6 +230,7 @@
       teamHeading: "هغه کسان چې د هرې پروژې تر شا دي",
       tabEditors: "د ایډیټ ټیم",
       tabDevelopers: "د ویب ټیم",
+      foundersLabel: "د ټیم بنسټګر",
       workEyebrow: "نمونه کارونه",
       workHeading: "هغه کارونه چې موږ جوړ کړي",
       filterAll: "ټول",
@@ -223,12 +242,20 @@
       pricingEyebrow: "تعرفې",
       pricingHeading: "خپله مناسبه کڅوړه وټاکئ",
       pricingSubheading: "هغه پلان چې ستاسو له سوداګرۍ سره وده کوي",
-      pricingNote: "وروستۍ بیه د هرې پروژې د جزییاتو له مخې ټاکل کېږي. د دقیقې بیې یا فرمایش لپاره له موږ سره اړیکه ونیسئ.",
+      pricingNote: "ټولې بیې په امریکايي ډالرو ($) دي. په درې واړو کڅوړو کې هاسټ او ډومین د پېرودونکي په غاړه دی. د فرمایش یا پوښتنې لپاره له موږ سره اړیکه ونیسئ.",
       priceOnRequest: "د بیې پوښتنه",
-      recommended: "زموږ وړاندیز",
+      recommended: "وړاندیز شوی",
       choosePlan: "{name} وټاکئ",
       included: "شامل",
       notIncluded: "په دې کڅوړه کې نشته",
+      totalLabel: "ټولټال",
+      seeSamples: "د {name} بېلګې وګورئ",
+      samplesTitle: "د هرې کڅوړې د پایلې بېلګې",
+      samplesDesc: "ویډیوګانې د هغې کڅوړې له مخې ډلبندي شوې چې پکې جوړېږي.",
+      sampleOutput: "د {name} حالت د پایلې بېلګه",
+      sampleFits: "دا ویډیو د {name} په حالت کې جوړېږي",
+      samplesPrev: "مخکینۍ ویډیوګانې",
+      samplesNext: "راتلونکې ویډیوګانې",
       planLabel: "د {name} کڅوړه",
       ctaHeading: "راځئ خپله بله پروژه یوځای جوړه کړو",
       ctaDesc: "ریلز، موشن یا ویب پاڼه؛ خپله مفکوره ووایاست څو غوره لاره او بیه وړاندیز کړو.",
@@ -289,7 +316,12 @@
     ],
     person: [["circle", { cx: "12", cy: "8.5", r: "3.8" }], ["path", { d: "M4.5 20a7.5 7.5 0 0 1 15 0" }]],
     play: [["path", { d: "M7 4.5v15l12-7.5-12-7.5Z", fill: "currentColor", stroke: "none" }]],
-    arrow: [["path", { d: "M19 12H5M11 6l-6 6 6 6" }]]
+    arrow: [["path", { d: "M19 12H5M11 6l-6 6 6 6" }]],
+    server: [
+      ["rect", { x: "3", y: "4", width: "18", height: "7", rx: "2" }],
+      ["rect", { x: "3", y: "13", width: "18", height: "7", rx: "2" }],
+      ["path", { d: "M7 7.5h.01M7 16.5h.01", "stroke-width": "2.6", "stroke-linecap": "round" }]
+    ]
   };
 
   /* ------------------------------------------------------------------
@@ -308,6 +340,7 @@
     heroStats: $("hero-stats"),
     heroVisual: $("hero-visual"),
     bento: $("services-bento"),
+    teamFounders: $("team-founders"),
     teamTabs: $("team-tabs"),
     teamPanels: $("team-panels"),
     workFilters: $("work-filters"),
@@ -315,6 +348,7 @@
     processList: $("process-list"),
     pricingHighlights: $("pricing-highlights"),
     pricingGrid: $("pricing-grid"),
+    planSamples: $("plan-samples"),
     ctaInstagram: $("cta-instagram"),
     contactLinks: $("contact-links"),
     footerSocial: $("footer-social"),
@@ -464,20 +498,49 @@
     return img;
   }
 
-  // Silent looping preview; removed if the file is missing.
+  const previewObserver =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target;
+              if (!video.isConnected) {
+                previewObserver.unobserve(video);
+                return;
+              }
+              if (entry.isIntersecting) {
+                if (!video.getAttribute("src")) video.src = video.dataset.src;
+                const playing = video.play();
+                if (playing && playing.catch) playing.catch(() => {});
+              } else if (!video.paused) {
+                video.pause();
+              }
+            });
+          },
+          { rootMargin: "200px 0px" }
+        )
+      : null;
+
+  // Silent looping preview, loaded and played only near the viewport; removed if the file is missing.
   function previewVideo(src) {
     const url = mediaUrl(src);
     if (!url || toEmbedUrl(src) || prefersReducedMotion) return null;
     const video = el("video");
     video.muted = true;
     video.loop = true;
-    video.autoplay = true;
     video.playsInline = true;
-    video.preload = "metadata";
     video.setAttribute("aria-hidden", "true");
     video.addEventListener("loadeddata", () => video.classList.add("is-loaded"));
     video.addEventListener("error", () => video.remove());
-    video.src = url;
+    if (previewObserver) {
+      video.preload = "none";
+      video.dataset.src = url;
+      previewObserver.observe(video);
+    } else {
+      video.autoplay = true;
+      video.preload = "metadata";
+      video.src = url;
+    }
     return video;
   }
 
@@ -781,10 +844,11 @@
   /* ------------------------------------------------------------------
      Team tabs
      ------------------------------------------------------------------ */
-  function memberCard(member) {
+  function memberCard(member, teamId) {
     const name = t(member.name).trim();
     const role = t(member.role);
     const card = el("article", "member");
+    if (teamId) card.dataset.team = teamId;
     const avatar = el("div", "member-avatar");
     const initials = member.initials || (name ? name.slice(0, 2) : "");
     if (initials) avatar.textContent = initials;
@@ -808,6 +872,36 @@
     return card;
   }
 
+  function founderCard(founder) {
+    const name = t(founder.name).trim();
+    const role = t(founder.role);
+    const card = el("article", "founder");
+    const media = el("div", "founder-media");
+    media.appendChild(icon("person"));
+    const img = lazyImage(founder.photo, name || role);
+    if (img) media.appendChild(img);
+    card.appendChild(media);
+    const info = el("div", "founder-info");
+    info.appendChild(el("span", "founder-tag", "FOUNDER"));
+    if (name) info.append(el("h3", "", name), el("p", "founder-role", role));
+    else info.appendChild(el("h3", "", role));
+    const bio = t(founder.bio);
+    if (bio) info.appendChild(el("p", "founder-bio", bio));
+    card.appendChild(info);
+    return card;
+  }
+
+  function renderFounders() {
+    if (!els.teamFounders) return;
+    const founders = data.founders || [];
+    els.teamFounders.hidden = !founders.length;
+    if (!founders.length) return els.teamFounders.replaceChildren();
+    const label = el("p", "founders-label", dict().foundersLabel);
+    const grid = el("div", "founders-grid");
+    founders.forEach((founder) => grid.appendChild(founderCard(founder)));
+    els.teamFounders.replaceChildren(label, grid);
+  }
+
   function renderTeams() {
     if (!els.teamTabs || !els.teamPanels) return;
     const d = dict();
@@ -815,34 +909,47 @@
     const tabsFrag = document.createDocumentFragment();
     const panelsFrag = document.createDocumentFragment();
 
-    teams.forEach((team) => {
-      const selected = team.id === activeTeam;
-      const tab = el("button", "tab", d[TEAM_TAB_KEY[team.id]] || t(team.title));
+    const groups = teams.map((team) => ({
+      id: team.id,
+      label: d[TEAM_TAB_KEY[team.id]] || t(team.title),
+      team,
+      members: (team.members || []).map((member) => ({ member, teamId: team.id }))
+    }));
+    if (groups.length > 1) {
+      groups.unshift({ id: "all", label: d.filterAll, team: null, members: groups.flatMap((g) => g.members) });
+    }
+    if (!groups.some((g) => g.id === activeTeam) && groups.length) activeTeam = groups[0].id;
+
+    groups.forEach((group) => {
+      const selected = group.id === activeTeam;
+      const tab = el("button", "tab", group.label);
       tab.type = "button";
-      tab.id = `tab-${team.id}`;
+      tab.id = `tab-${group.id}`;
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-selected", String(selected));
-      tab.setAttribute("aria-controls", `panel-${team.id}`);
+      tab.setAttribute("aria-controls", `panel-${group.id}`);
       tab.tabIndex = selected ? 0 : -1;
-      tab.dataset.team = team.id;
-      tab.addEventListener("click", () => selectTeam(team.id, false));
+      tab.dataset.team = group.id;
+      tab.addEventListener("click", () => selectTeam(group.id, false));
       tabsFrag.appendChild(tab);
 
       const panel = el("div", "team-panel");
-      panel.id = `panel-${team.id}`;
-      panel.dataset.team = team.id;
+      panel.id = `panel-${group.id}`;
+      panel.dataset.team = group.id;
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", tab.id);
       panel.hidden = !selected;
 
-      const intro = el("div", "team-intro");
-      const introText = el("div");
-      introText.append(el("span", "team-badge", t(team.badge)), el("p", "", t(team.subtitle)));
-      intro.appendChild(introText);
-      panel.appendChild(intro);
+      if (group.team) {
+        const intro = el("div", "team-intro");
+        const introText = el("div");
+        introText.append(el("span", "team-badge", t(group.team.badge)), el("p", "", t(group.team.subtitle)));
+        intro.appendChild(introText);
+        panel.appendChild(intro);
+      }
 
       const grid = el("div", "members");
-      (team.members || []).forEach((m) => grid.appendChild(memberCard(m)));
+      group.members.forEach(({ member, teamId }) => grid.appendChild(memberCard(member, teamId)));
       panel.appendChild(grid);
       panelsFrag.appendChild(panel);
     });
@@ -1050,7 +1157,6 @@
     const frag = document.createDocumentFragment();
     (data.pricing || []).forEach((plan) => {
       const name = t(plan.name);
-      const price = t(plan.price).trim();
       const card = el("article", plan.featured ? "price-card is-featured" : "price-card");
 
       const head = el("div", "price-head");
@@ -1063,11 +1169,30 @@
       const tagline = t(plan.tagline);
       if (tagline) card.appendChild(el("p", "price-tagline", tagline));
 
+      const total = planTotal(plan);
       const row = el("div", "price-row");
-      row.appendChild(el("span", price ? "price-amount" : "price-amount is-request", price || d.priceOnRequest));
-      const unit = t(plan.unit);
-      if (price && unit) row.appendChild(el("span", "price-unit", unit));
+      if (total) {
+        row.appendChild(el("span", "price-total-label", d.totalLabel));
+        const amount = el("span", "price-amount", formatUsd(total));
+        amount.dir = "ltr";
+        row.appendChild(amount);
+      } else {
+        row.appendChild(el("span", "price-amount is-request", d.priceOnRequest));
+      }
       card.appendChild(row);
+
+      const parts = planParts(plan);
+      if (parts.length) {
+        const partList = el("ul", "price-parts");
+        parts.forEach((part) => {
+          const li = el("li");
+          const value = el("span", "price-part-amount", formatUsd(part.amount));
+          value.dir = "ltr";
+          li.append(el("span", "", t(part.label)), value);
+          partList.appendChild(li);
+        });
+        card.appendChild(partList);
+      }
 
       const btn = el("button", plan.featured ? "btn btn-cream price-order" : "btn btn-ghost price-order", fill(d.choosePlan, name));
       btn.type = "button";
@@ -1080,16 +1205,162 @@
         const list = el("ul", "price-features");
         features.forEach((f) => {
           const ok = f.included !== false;
-          const li = el("li", ok ? "" : "is-excluded");
-          li.append(icon(ok ? "tick" : "dash"), el("span", "", t(f.text)));
+          const li = el("li", f.note ? "is-note" : ok ? "" : "is-excluded");
+          li.append(icon(f.note ? "server" : ok ? "tick" : "dash"), el("span", "", t(f.text)));
           if (!ok) li.appendChild(el("span", "sr-only", ` (${d.notIncluded})`));
           list.appendChild(li);
         });
         card.appendChild(list);
       }
+
+      if (planSamples().some((s) => s.plan === plan.id)) {
+        const more = el("button", "price-samples-link", fill(d.seeSamples, name));
+        more.type = "button";
+        more.addEventListener("click", () => {
+          setSampleFilter(plan.id);
+          smoothScrollTo("plan-samples");
+        });
+        card.appendChild(more);
+      }
       frag.appendChild(card);
     });
     els.pricingGrid.replaceChildren(frag);
+  }
+
+  function formatUsd(amount) {
+    return `$${Number(amount).toLocaleString("en-US")}`;
+  }
+
+  function planParts(plan) {
+    return (plan.parts || []).filter((part) => Number(part.amount) > 0);
+  }
+
+  function planTotal(plan) {
+    return planParts(plan).reduce((sum, part) => sum + Number(part.amount), 0);
+  }
+
+  /* ------------------------------------------------------------------
+     Plan samples
+     ------------------------------------------------------------------ */
+  let sampleFilter = "all";
+
+  function planSamples() {
+    const order = (data.pricing || []).map((p) => p.id);
+    const list = [];
+    (data.teams || []).forEach((team) => {
+      (team.projects || []).forEach((proj) => {
+        const hasVideo = typeof proj.video === "string" && proj.video.trim() !== "";
+        if (hasVideo && order.includes(proj.plan)) list.push(proj);
+      });
+    });
+    return list.sort((a, b) => order.indexOf(a.plan) - order.indexOf(b.plan));
+  }
+
+  function setSampleFilter(key) {
+    sampleFilter = key;
+    renderSamples();
+  }
+
+  function sampleCard(proj, plan, d) {
+    const name = t(plan.name);
+    const title = t(proj.title);
+    const card = el("article", `sample-card is-${plan.id}`);
+
+    const media = el("div", "sample-media");
+    const preview = previewVideo(proj.video);
+    if (preview) media.appendChild(preview);
+    media.appendChild(el("span", "sample-badge", name));
+    const play = el("button", "sample-play");
+    play.type = "button";
+    play.setAttribute("aria-label", `${d.playVideo}: ${title}`);
+    play.appendChild(icon("play"));
+    play.addEventListener("click", () => openVideo(title, proj.video));
+    media.appendChild(play);
+    card.appendChild(media);
+
+    const body = el("div", "sample-body");
+    body.append(
+      el("p", "sample-tier", fill(d.sampleOutput, name)),
+      el("h4", "sample-title", title),
+      el("p", "sample-fit", fill(d.sampleFits, name))
+    );
+    card.appendChild(body);
+    return card;
+  }
+
+  function updateSampleNav(viewport, track, prev, next) {
+    const max = track.scrollWidth - track.clientWidth;
+    const pos = Math.abs(track.scrollLeft);
+    viewport.classList.toggle("is-static", max <= 2);
+    prev.disabled = pos <= 2;
+    next.disabled = pos >= max - 2;
+  }
+
+  function renderSamples() {
+    const root = els.planSamples;
+    if (!root) return;
+    const d = dict();
+    const plans = data.pricing || [];
+    const samples = planSamples();
+    root.hidden = samples.length === 0;
+    if (!samples.length) {
+      root.replaceChildren();
+      return;
+    }
+
+    const used = plans.filter((p) => samples.some((s) => s.plan === p.id));
+    if (sampleFilter !== "all" && !used.some((p) => p.id === sampleFilter)) sampleFilter = "all";
+    const current = used.find((p) => p.id === sampleFilter);
+
+    const head = el("div", "samples-head");
+    head.appendChild(el("h3", "samples-title", d.samplesTitle));
+    const filter = el("div", "samples-filter");
+    filter.setAttribute("role", "group");
+    filter.setAttribute("aria-label", d.samplesTitle);
+    [{ id: "all", label: d.filterAll }, ...used.map((p) => ({ id: p.id, label: t(p.name) }))].forEach((f) => {
+      const chip = el("button", "samples-chip", f.label);
+      chip.type = "button";
+      chip.dataset.plan = f.id;
+      chip.setAttribute("aria-pressed", String(f.id === sampleFilter));
+      chip.addEventListener("click", () => {
+        if (f.id !== sampleFilter) setSampleFilter(f.id);
+      });
+      filter.appendChild(chip);
+    });
+    head.appendChild(filter);
+
+    const desc = el("p", "samples-desc", (current && t(current.sampleNote)) || d.samplesDesc);
+
+    const viewport = el("div", "samples-viewport");
+    const track = el("div", "samples-track");
+    track.tabIndex = 0;
+    track.setAttribute("role", "region");
+    track.setAttribute("aria-label", current ? fill(d.sampleOutput, t(current.name)) : d.samplesTitle);
+    samples
+      .filter((s) => sampleFilter === "all" || s.plan === sampleFilter)
+      .forEach((s) => track.appendChild(sampleCard(s, used.find((p) => p.id === s.plan), d)));
+
+    const prev = el("button", "samples-nav prev");
+    const next = el("button", "samples-nav next");
+    [
+      [prev, d.samplesPrev, -1],
+      [next, d.samplesNext, 1]
+    ].forEach(([btn, label, step]) => {
+      btn.type = "button";
+      btn.setAttribute("aria-label", label);
+      btn.appendChild(icon("arrow"));
+      btn.addEventListener("click", () => {
+        const sign = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+        track.scrollBy({ left: step * sign * track.clientWidth * 0.8, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+    });
+    viewport.append(prev, track, next);
+    root.replaceChildren(head, desc, viewport);
+
+    const sync = () => updateSampleNav(viewport, track, prev, next);
+    track.addEventListener("scroll", sync, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(sync).observe(track);
+    sync();
   }
 
   function startOrder(planId) {
@@ -1522,10 +1793,12 @@
     applyStaticText();
     renderHero();
     renderServices();
+    renderFounders();
     renderTeams();
     renderWork();
     renderProcess();
     renderPricing();
+    renderSamples();
     renderPlanOptions();
   }
 
