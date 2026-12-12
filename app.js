@@ -63,6 +63,9 @@
       foundersLabel: "بنیان‌گذاران تیم",
       workEyebrow: "نمونه‌کارها",
       workHeading: "کارهایی که ساخته‌ایم",
+      formatLabel: "قالب خروجی",
+      faqEyebrow: "پرسش‌های رایج",
+      faqHeading: "پاسخ پرسش‌های رایج مشتریان",
       filterAll: "همه",
       playVideo: "پخش ویدیو",
       openLink: "مشاهده لینک ↗",
@@ -73,7 +76,7 @@
       pricingHeading: "پکیج مناسب خود را انتخاب کنید",
       pricingSubheading: "پلنی که همراه کسب‌وکار شما رشد می‌کند",
       pricingNote:
-        "همه‌ی قیمت‌ها به دلار آمریکا ($) است. در هر سه پکیج، هاست و دامین بر عهده‌ی مشتری است. برای ثبت سفارش یا پرسش با ما در تماس باشید.",
+        "همه‌ی قیمت‌ها ماهانه و به دلار آمریکا ($) است. در هر سه پکیج، هاست و دامین بر عهده‌ی مشتری است. برای ثبت سفارش یا پرسش با ما در تماس باشید.",
       priceOnRequest: "استعلام قیمت",
       recommended: "پیشنهادی",
       choosePlan: "انتخاب {name}",
@@ -87,6 +90,10 @@
       sampleFits: "این ویدیو در حالت {name} ساخته می‌شود",
       samplesPrev: "ویدیوهای قبلی",
       samplesNext: "ویدیوهای بعدی",
+      viewDemo: "مشاهده نمونه",
+      viewDesktop: "دسکتاپ",
+      viewMobile: "موبایل",
+      siteError: "این نمونه باز نشد.",
       planLabel: "پکیج {name}",
       ctaHeading: "پروژه بعدی‌تان را با هم بسازیم",
       ctaDesc: "ریلز، موشن یا وب‌سایت؛ ایده‌تان را بگویید تا بهترین مسیر و قیمت را پیشنهاد بدهیم.",
@@ -148,6 +155,9 @@
       foundersLabel: "Team Founders",
       workEyebrow: "Portfolio",
       workHeading: "Things we've made",
+      formatLabel: "Output format",
+      faqEyebrow: "FAQ",
+      faqHeading: "Answers to common client questions",
       filterAll: "All",
       playVideo: "Play video",
       openLink: "Open link ↗",
@@ -158,7 +168,7 @@
       pricingEyebrow: "Pricing",
       pricingHeading: "Choose the right plan to start",
       pricingSubheading: "A plan that grows with your business",
-      pricingNote: "All prices are in US dollars ($). In all three plans, hosting and domain are provided by the client. Get in touch to order or ask a question.",
+      pricingNote: "All prices are monthly, in US dollars ($). In all three plans, hosting and domain are provided by the client. Get in touch to order or ask a question.",
       priceOnRequest: "Price on request",
       recommended: "Recommended",
       choosePlan: "Choose {name}",
@@ -172,6 +182,10 @@
       sampleFits: "This video is made with the {name} plan",
       samplesPrev: "Previous videos",
       samplesNext: "Next videos",
+      viewDemo: "View demo",
+      viewDesktop: "Desktop",
+      viewMobile: "Mobile",
+      siteError: "This demo could not be opened.",
       planLabel: "{name} plan",
       ctaHeading: "Let's build your next project together",
       ctaDesc: "Reels, motion, or a website — tell us your idea and we'll suggest the best route and price.",
@@ -233,6 +247,9 @@
       foundersLabel: "د ټیم بنسټګر",
       workEyebrow: "نمونه کارونه",
       workHeading: "هغه کارونه چې موږ جوړ کړي",
+      formatLabel: "د پایلې بڼه",
+      faqEyebrow: "عامې پوښتنې",
+      faqHeading: "د پېرودونکو عامو پوښتنو ته ځوابونه",
       filterAll: "ټول",
       playVideo: "ویډیو پلی کړئ",
       openLink: "لینک وګورئ ↗",
@@ -242,7 +259,7 @@
       pricingEyebrow: "تعرفې",
       pricingHeading: "خپله مناسبه کڅوړه وټاکئ",
       pricingSubheading: "هغه پلان چې ستاسو له سوداګرۍ سره وده کوي",
-      pricingNote: "ټولې بیې په امریکايي ډالرو ($) دي. په درې واړو کڅوړو کې هاسټ او ډومین د پېرودونکي په غاړه دی. د فرمایش یا پوښتنې لپاره له موږ سره اړیکه ونیسئ.",
+      pricingNote: "ټولې بیې میاشتنۍ او په امریکايي ډالرو ($) دي. په درې واړو کڅوړو کې هاسټ او ډومین د پېرودونکي په غاړه دی. د فرمایش یا پوښتنې لپاره له موږ سره اړیکه ونیسئ.",
       priceOnRequest: "د بیې پوښتنه",
       recommended: "وړاندیز شوی",
       choosePlan: "{name} وټاکئ",
@@ -256,6 +273,10 @@
       sampleFits: "دا ویډیو د {name} په حالت کې جوړېږي",
       samplesPrev: "مخکینۍ ویډیوګانې",
       samplesNext: "راتلونکې ویډیوګانې",
+      viewDemo: "بېلګه وګورئ",
+      viewDesktop: "ډیسکټاپ",
+      viewMobile: "موبایل",
+      siteError: "دا بېلګه پرانیستل نه شوه.",
       planLabel: "د {name} کڅوړه",
       ctaHeading: "راځئ خپله بله پروژه یوځای جوړه کړو",
       ctaDesc: "ریلز، موشن یا ویب پاڼه؛ خپله مفکوره ووایاست څو غوره لاره او بیه وړاندیز کړو.",
@@ -348,6 +369,7 @@
     processList: $("process-list"),
     pricingHighlights: $("pricing-highlights"),
     pricingGrid: $("pricing-grid"),
+    faqList: $("faq-list"),
     planSamples: $("plan-samples"),
     ctaInstagram: $("cta-instagram"),
     contactLinks: $("contact-links"),
@@ -1039,11 +1061,14 @@
 
     const media = el("div", `work-media t-${team.id}`);
     media.appendChild(el("span", "work-glyph", TEAM_GLYPH[team.id] || "ZEN"));
+    const demo = typeof proj.demo === "string" && proj.demo.trim() !== "" ? mediaUrl(proj.demo) : "";
     const img = lazyImage(proj.image, title);
     if (img) media.appendChild(img);
     else if (hasVideo) {
       const preview = previewVideo(proj.video);
       if (preview) media.appendChild(preview);
+    } else if (demo) {
+      media.appendChild(siteThumb(demo));
     }
     card.appendChild(media);
 
@@ -1061,18 +1086,49 @@
     if (cat) body.appendChild(el("span", "work-cat", cat));
     body.append(el("h3", "", title), el("p", "", t(proj.description)));
 
+    const tags = (proj.tags || []).map((key) => t((data.formatTags || {})[key])).filter(Boolean);
+    if (tags.length) {
+      const tagList = el("ul", "work-tags");
+      tagList.setAttribute("aria-label", d.formatLabel);
+      tags.forEach((tag) => tagList.appendChild(el("li", "", tag)));
+      body.appendChild(tagList);
+    }
+
     const url = sanitizeUrl(proj.websiteUrl);
-    if (url) {
+    if (demo || url) {
       const actions = el("div", "work-actions");
-      const link = el("a", "btn btn-ghost btn-sm", t(proj.linkLabel) || d.openLink);
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      actions.appendChild(link);
+      if (demo) {
+        const view = el("button", "btn btn-cream btn-sm", d.viewDemo);
+        view.type = "button";
+        view.addEventListener("click", () => openSite(title, proj.demo));
+        actions.appendChild(view);
+      }
+      if (url) {
+        const link = el("a", "btn btn-ghost btn-sm", t(proj.linkLabel) || d.openLink);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        actions.appendChild(link);
+      }
       body.appendChild(actions);
     }
     card.appendChild(body);
     return card;
+  }
+
+  const SITE_SANDBOX = "allow-scripts allow-same-origin allow-forms allow-modals";
+
+  function siteThumb(url) {
+    const wrap = el("div", "site-thumb");
+    const frame = el("iframe");
+    frame.loading = "lazy";
+    frame.tabIndex = -1;
+    frame.title = "";
+    frame.setAttribute("aria-hidden", "true");
+    frame.setAttribute("sandbox", SITE_SANDBOX);
+    frame.src = url;
+    wrap.appendChild(frame);
+    return wrap;
   }
 
   function setWorkFilter(key) {
@@ -1173,9 +1229,13 @@
       const row = el("div", "price-row");
       if (total) {
         row.appendChild(el("span", "price-total-label", d.totalLabel));
+        const line = el("div", "price-total");
         const amount = el("span", "price-amount", formatUsd(total));
         amount.dir = "ltr";
-        row.appendChild(amount);
+        line.appendChild(amount);
+        const unit = t(plan.unit);
+        if (unit) line.appendChild(el("span", "price-unit", unit));
+        row.appendChild(line);
       } else {
         row.appendChild(el("span", "price-amount is-request", d.priceOnRequest));
       }
@@ -1363,6 +1423,30 @@
     sync();
   }
 
+  /* ------------------------------------------------------------------
+     FAQ
+     ------------------------------------------------------------------ */
+  function renderFaq() {
+    if (!els.faqList) return;
+    const items = data.faq || [];
+    const section = els.faqList.closest("section");
+    if (section) section.hidden = items.length === 0;
+    const frag = document.createDocumentFragment();
+    items.forEach((item) => {
+      const details = el("details", "faq-item");
+      details.setAttribute("name", "faq");
+      const summary = el("summary");
+      const icon = el("span", "faq-icon");
+      icon.setAttribute("aria-hidden", "true");
+      summary.append(el("span", "faq-q", t(item.q)), icon);
+      const answer = el("div", "faq-answer");
+      answer.appendChild(el("p", "", t(item.a)));
+      details.append(summary, answer);
+      frag.appendChild(details);
+    });
+    els.faqList.replaceChildren(frag);
+  }
+
   function startOrder(planId) {
     if (els.contactPlan) els.contactPlan.value = planId;
     smoothScrollTo("contact");
@@ -1523,7 +1607,7 @@
 
     lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const modal = els.videoModal.querySelector(".modal");
-    modal?.classList.remove("is-vertical");
+    modal?.classList.remove("is-vertical", "is-site");
     els.videoModalTitle.textContent = title || "";
 
     if (embed) {
@@ -1555,8 +1639,56 @@
     els.closeVideoModal?.focus();
   }
 
+  function openSite(title, src) {
+    if (!els.videoModal || !els.videoContainer) return;
+    const d = dict();
+    const url = mediaUrl(src);
+    if (!url) return showToast(d.siteError);
+
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const modal = els.videoModal.querySelector(".modal");
+    modal?.classList.remove("is-vertical");
+    modal?.classList.add("is-site");
+    els.videoModalTitle.textContent = title || "";
+
+    const bar = el("div", "site-bar");
+    const dots = el("div", "site-dots");
+    dots.append(el("i"), el("i"), el("i"));
+    const modes = el("div", "site-modes");
+    modes.setAttribute("role", "group");
+    const view = el("div", "site-view");
+    [
+      ["desktop", d.viewDesktop],
+      ["mobile", d.viewMobile]
+    ].forEach(([mode, label]) => {
+      const btn = el("button", "site-mode", label);
+      btn.type = "button";
+      btn.dataset.mode = mode;
+      btn.setAttribute("aria-pressed", String(mode === "desktop"));
+      btn.addEventListener("click", () => {
+        view.classList.toggle("is-mobile", mode === "mobile");
+        modes.querySelectorAll(".site-mode").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+      modes.appendChild(btn);
+    });
+    bar.append(dots, modes);
+
+    const frame = el("iframe");
+    frame.title = title || "Demo";
+    frame.setAttribute("sandbox", SITE_SANDBOX);
+    frame.src = url;
+    view.appendChild(frame);
+    els.videoContainer.replaceChildren(bar, view);
+
+    els.videoModal.classList.add("open");
+    els.videoModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    els.closeVideoModal?.focus();
+  }
+
   function closeVideo() {
     if (!els.videoModal?.classList.contains("open")) return;
+    els.videoModal.querySelector(".modal")?.classList.remove("is-site");
     els.videoModal.classList.remove("open");
     els.videoModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
@@ -1665,7 +1797,7 @@
   }
 
   const REVEAL_SELECTOR =
-    ".section-head, .tile, .tabs, .team-intro, .member, .work-card, .step, .price-card, .cta-card, .contact-info, .contact-form, .footer-top";
+    ".section-head, .tile, .tabs, .team-intro, .member, .work-card, .step, .price-card, .faq-item, .cta-card, .contact-info, .contact-form, .footer-top";
   const REVEAL_OFFSET = 40;
 
   function inView(node) {
@@ -1799,6 +1931,7 @@
     renderProcess();
     renderPricing();
     renderSamples();
+    renderFaq();
     renderPlanOptions();
   }
 

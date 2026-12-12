@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>منوی کافه من و تو - سه‌بعدی مدرن</title>
+
+<script>
+(function () {
+    var settings = {"1": {"price": 100, "available": true, "name": "موهیتو"}, "2": {"price": 150, "available": true}, "3": {"price": 150, "available": true}, "4": {"price": 190, "available": true}, "5": {"price": 120, "available": true}, "6": {"price": 150, "available": true}, "7": {"price": 180, "available": true}, "8": {"price": 150, "available": true}, "9": {"price": 200, "available": true}, "10": {"price": 220, "available": true}, "11": {"price": 230, "available": true}, "12": {"price": 200, "available": true}, "13": {"price": 250, "available": true}, "14": {"price": 270, "available": true}, "15": {"price": 250, "available": true}, "16": {"price": 220, "available": true}, "17": {"price": 300, "available": true}, "18": {"price": 499, "available": true}, "19": {"price": 340, "available": true}, "20": {"price": 150, "available": true}, "21": {"price": 1000, "available": true}, "22": {"price": 60, "available": true}, "23": {"price": 80, "available": true}, "24": {"price": 100, "available": true}, "25": {"price": 130, "available": true}, "26": {"price": 140, "available": true, "name": "لته"}, "27": {"price": 140, "available": true}, "28": {"price": 160, "available": true}, "29": {"price": 170, "available": true}, "30": {"price": 150, "available": true}, "31": {"price": 100, "available": true}, "32": {"price": 100, "available": true}, "33": {"price": 150, "available": true}, "34": {"price": 150, "available": true}, "35": {"price": 150, "available": true}, "36": {"price": 150, "available": true}, "37": {"price": 150, "available": true}, "38": {"price": 120, "available": true}, "39": {"price": 150, "available": true}, "40": {"price": 160, "available": true}, "41": {"price": 160, "available": true}, "42": {"price": 150, "available": true}, "43": {"price": 170, "available": true}, "44": {"price": 160, "available": true}, "45": {"price": 150, "available": true}, "46": {"price": 120, "available": true}, "47": {"price": 130, "available": true}, "48": {"price": 180, "available": true}, "49": {"price": 180, "available": true}, "50": {"price": 150, "available": true}, "51": {"price": 180, "available": true}};
+    var realFetch = window.fetch.bind(window);
+    function reply(body) {
+        return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } }));
+    }
+    window.fetch = function (resource, options) {
+        var url = typeof resource === "string" ? resource : resource && resource.url;
+        var method = ((options && options.method) || "GET").toUpperCase();
+        if (url && url.indexOf("/api/menu-settings") !== -1) return reply({ success: true, settings: settings });
+        if (url && url.indexOf("/api/menu-products") !== -1) return reply({ success: true, products: [] });
+        if (url && url.indexOf("/api/orders") !== -1 && method === "POST") return reply({ success: true, order: { id: Date.now() } });
+        if (url && url.indexOf("/api/") !== -1) return reply({ success: true });
+        return realFetch(resource, options);
+    };
+})();
+</script>
+    <script>
+    if (window.location.protocol === 'file:') {
+        alert('توجه: منوی کافه نباید با دابل‌کلیک مستقیم روی فایل باز شود!\n\nلطفاً ابتدا فایل start.bat را در پوشه پروژه اجرا کنید و سپس در مرورگر وارد آدرس زیر شوید:\nhttp://localhost:3000');
+    }
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        if (typeof THREE === 'undefined') {
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #121212;
+            color: #fff;
+            padding: 15px;
+            margin: 0;
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        h2, h3 {
+            color: #d4af37;
+            text-align: center;
+        }
+
+        .table-select {
+            text-align: center;
+            margin-bottom: 25px;
+            background: rgba(30, 30, 30, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 16px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transform: perspective(1000px) translateZ(10px);
+        }
+
+        .table-btns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .table-group {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 10px;
+            padding: 7px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .table-number {
+            color: #d4af37;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .table-main-btn {
+            background: #222;
+            color: #fff;
+            border: 1px solid #d4af37;
+            padding: 9px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Vazirmatn';
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .table-main-btn:hover {
+            background: #333;
+            transform: scale(1.02);
+        }
+
+        .table-main-btn.active {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .table-options {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .table-group.open .table-options {
+            display: grid;
+        }
+
+        .table-option-btn {
+            background: #222;
+            color: #fff;
+            border: 1px solid #777;
+            padding: 7px 3px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: 'Vazirmatn';
+            font-weight: bold;
+            font-size: 11px;
+            transition: 0.2s;
+        }
+
+        .table-option-btn:hover {
+            border-color: #d4af37;
+            background: #333;
+        }
+
+        .table-option-btn.active {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+        }
+
+        .category-title {
+            color: #f3e5ab;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 5px;
+            margin: 30px auto 12px auto;
+            max-width: 450px;
+            font-size: 16px;
+            text-align: right;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: rgba(30, 30, 30, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: perspective(800px) translateZ(0px);
+        }
+
+        .menu-item:hover {
+            transform: perspective(800px) translateZ(15px) translateY(-3px);
+            border-color: #d4af37;
+            box-shadow:
+                0 15px 35px rgba(212, 175, 55, 0.2),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #d4af37;
+            background: #222;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover .item-img {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-info h4 {
+            margin: 0 0 4px 0;
+            color: #fff;
+            font-size: 14px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .item-info p {
+            margin: 0;
+            color: #d4af37;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .cute-switch-btn {
+            background: linear-gradient(135deg, #f39c12, #d4af37);
+            color: #000;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Vazirmatn';
+            font-weight: bold;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+            transition: 0.2s;
+        }
+
+        .cute-switch-btn:hover {
+            background: linear-gradient(135deg, #e67e22, #b3922f);
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .cute-switch-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cart-wrapper {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            z-index: 1000;
+        }
+
+        .cart-icon-btn {
+            background: #d4af37;
+            color: #000;
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .cart-icon-btn:hover {
+            transform: scale(1.1);
+            background: #f39c12;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .cart-popup {
+            position: absolute;
+            bottom: 62px;
+            left: 0;
+            background: rgba(22, 22, 22, 0.95);
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+            padding: 12px;
+            width: 240px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+
+        .cart-popup.active {
+            display: block;
+        }
+
+        .cart-popup h3 {
+            font-size: 13px;
+            margin: 0 0 6px 0;
+            color: #d4af37;
+            text-align: right;
+            border-bottom: 1px solid #333;
+            padding-bottom: 4px;
+        }
+
+        .cart-items {
+            font-size: 11px;
+            margin-bottom: 6px;
+            max-height: 100px;
+            overflow-y: auto;
+            text-align: right;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .submit-order-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 7px;
+            border-radius: 6px;
+            cursor: pointer;
+            flex: 2;
+            font-family: 'Vazirmatn';
+            font-weight: bold;
+            font-size: 11px;
+            transition: 0.2s;
+        }
+
+        .submit-order-btn:hover {
+            background-color: #219653;
+        }
+
+        .cancel-order-btn {
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            padding: 7px;
+            border-radius: 6px;
+            cursor: pointer;
+            flex: 1;
+            font-family: 'Vazirmatn';
+            font-weight: bold;
+            font-size: 11px;
+            transition: 0.2s;
+        }
+
+        .cancel-order-btn:hover {
+            background-color: #962d22;
+        }
+
+        #webgl-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @media (max-width: 420px) {
+            .table-btns {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .table-group {
+                padding: 5px;
+            }
+
+            .table-main-btn {
+                font-size: 11px;
+                padding: 7px 4px;
+            }
+
+            .table-option-btn {
+                font-size: 10px;
+                padding: 6px 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="webgl-background"></canvas>
+
+    <div>
+        <h2>☕ کافه من و تو</h2>
+
+        <p style="text-align: center; color: #aaa; font-size: 12px; margin-top: -8px;">
+            طعم لحظات با من و تو...
+        </p>
+
+        <div class="table-select">
+
+            <div style="font-size: 13px;">
+                میز و بخش خود را انتخاب کنید:
+            </div>
+
+            <div class="table-btns" id="table-btns-container">
+
+                <div class="table-group open">
+                    <div class="table-number">میز ۱</div>
+
+                    <button class="table-main-btn active"
+                            onclick="openTable(1, this)">
+                        🪑 میز ۱
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn active"
+                                onclick="setTable('۱', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۱', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۲</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(2, this)">
+                        🪑 میز ۲
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۲', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۲', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۳</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(3, this)">
+                        🪑 میز ۳
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۳', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۳', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۴</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(4, this)">
+                        🪑 میز ۴
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۴', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۴', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۵</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(5, this)">
+                        🪑 میز ۵
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۵', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۵', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۶</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(6, this)">
+                        🪑 میز ۶
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۶', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۶', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۷</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(7, this)">
+                        🪑 میز ۷
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۷', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۷', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۸</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(8, this)">
+                        🪑 میز ۸
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۸', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۸', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۹</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(9, this)">
+                        🪑 میز ۹
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۹', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۹', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="table-group">
+                    <div class="table-number">میز ۱۰</div>
+
+                    <button class="table-main-btn"
+                            onclick="openTable(10, this)">
+                        🪑 میز ۱۰
+                    </button>
+
+                    <div class="table-options">
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۱۰', 'male', this)">
+                            👨 مردانه
+                        </button>
+
+                        <button class="table-option-btn"
+                                onclick="setTable('۱۰', 'female', this)">
+                            👩 زنانه
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="margin-top: 10px; font-size: 13px; color: #2ecc71;">
+                انتخاب شده:
+                <b id="selected-table-label">میز ۱ - مردانه</b>
+            </div>
+
+        </div>
+
+        <div id="menu-container"></div>
+
+    </div>
+
+    <div class="cart-wrapper">
+
+        <div class="cart-popup" id="cart-popup">
+
+            <h3>🛒 سبد سفارش</h3>
+
+            <div id="cart-items-container" class="cart-items">
+                <p style="color: #777; text-align: center; margin: 0;">
+                    خالی است
+                </p>
+            </div>
+
+            <div
+                style="font-weight: bold; margin-bottom: 6px; display: flex; justify-content: space-between; font-size: 11px;"
+                id="cart-total"
+            >
+                <span>مجموع:</span>
+                <span>۰ AFG</span>
+            </div>
+
+            <div class="cart-actions">
+
+                <button class="submit-order-btn" onclick="submitOrder()">
+                    ثبت 🚀
+                </button>
+
+                <button class="cancel-order-btn" onclick="clearCart()">
+                    لغو ❌
+                </button>
+
+            </div>
+
+        </div>
+
+        <button class="cart-icon-btn" onclick="toggleCartPopup()">
+            🛒
+            <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // Three.js 3D Background with Offline Fallback
+        if (typeof THREE !== 'undefined') {
+            try {
+                const canvas = document.getElementById('webgl-background');
+                if (canvas) {
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                    const particlesGeometry = new THREE.BufferGeometry();
+                    const particlesCount = 800;
+                    const posArray = new Float32Array(particlesCount * 3);
+                    for (let i = 0; i < particlesCount * 3; i++) {
+                        posArray[i] = (Math.random() - 0.5) * 12;
+                    }
+                    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                    const particlesMaterial = new THREE.PointsMaterial({
+                        size: 0.028,
+                        color: 0xd4af37,
+                        transparent: true,
+                        opacity: 0.75
+                    });
+                    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+                    scene.add(particlesMesh);
+                    camera.position.z = 3;
+
+                    let mouseX = 0, mouseY = 0;
+                    document.addEventListener('mousemove', (event) => {
+                        mouseX = (event.clientX / window.innerWidth - 0.5) * 0.5;
+                        mouseY = (event.clientY / window.innerHeight - 0.5) * 0.5;
+                    });
+
+                    const clock = new THREE.Clock();
+                    function animate3D() {
+                        requestAnimationFrame(animate3D);
+                        const elapsedTime = clock.getElapsedTime();
+                        particlesMesh.rotation.y = elapsedTime * 0.04 + mouseX;
+                        particlesMesh.rotation.x = elapsedTime * 0.02 + mouseY;
+                        renderer.render(scene, camera);
+                    }
+                    animate3D();
+
+                    window.addEventListener('resize', () => {
+                        camera.aspect = window.innerWidth / window.innerHeight;
+                        camera.updateProjectionMatrix();
+                        renderer.setSize(window.innerWidth, window.innerHeight);
+                    });
+                }
+            } catch (err) {
+                console.warn('WebGL/Three.js animation skipped:', err);
+            }
+        } else {
+            console.info('کافه من و تو: اجرای منو در حالت سبک و آفلاین بدون Three.js');
+        }
+
+
+        window.addEventListener(
+            'resize',
+            () => {
+
+                camera.aspect =
+                    window.innerWidth /
+                    window.innerHeight;
+
+                camera.updateProjectionMatrix();
+
+
+                renderer.setSize(
+                    window.innerWidth,
+                    window.innerHeight
+                );
+
+            }
+        );
+
+
+        const menuCategories = [
+
+            {
+                category: '🍋 موهیتوها',
+
+                items: [
+
+                    {
+                        id: 1,
+                        name: 'موهیتو',
+                        price: 130,
+                        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 2,
+                        name: 'بلو موهیتو',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 3,
+                        name: 'رد موهیتو',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 4,
+                        name: 'موهیتو آناناس',
+                        price: 190,
+                        img: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 5,
+                        name: 'لیموناد',
+                        price: 120,
+                        img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 6,
+                        name: 'گلدن',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 7,
+                        name: 'سانست بری مووتو',
+                        price: 180,
+                        img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 8,
+                        name: 'بلو پینک',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1543253687-c931c8e01820?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            },
+
+
+            {
+                category: '🥛 شیک‌ها',
+
+                items: [
+
+                    {
+                        id: 9,
+                        name: 'شیک شکلات',
+                        price: 200,
+                        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 10,
+                        name: 'شیک توت فرنگی',
+                        price: 220,
+                        img: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 11,
+                        name: 'شیک کیک',
+                        price: 230,
+                        img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 12,
+                        name: 'شیک وانیل',
+                        price: 200,
+                        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 13,
+                        name: 'شیک اورئو',
+                        price: 250,
+                        img: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 14,
+                        name: 'شیک تیرامیسو',
+                        price: 270,
+                        img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 15,
+                        name: 'شیک نوتلا',
+                        price: 250,
+                        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 16,
+                        name: 'شیک بادام زمینی',
+                        price: 220,
+                        img: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 17,
+                        name: 'شیک پروتئینی',
+                        price: 300,
+                        img: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            },
+
+
+            {
+                category: '🍧 معجون‌ها',
+
+                items: [
+
+                    {
+                        id: 18,
+                        name: 'معجون مخصوص من و تو',
+                        price: 499,
+                        img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 19,
+                        name: 'معجون',
+                        price: 340,
+                        img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 20,
+                        name: 'معجون ساده',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 21,
+                        name: 'معجون چالشی من و تو (با جایزه)',
+                        price: 1000,
+                        img: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            },
+
+
+            {
+                category: '☕ قهوه‌های گرم',
+
+                items: [
+
+                    {
+                        id: 22,
+                        name: 'اسپرسو',
+                        price: 80,
+                        img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 23,
+                        name: 'اسپرسو دوبل',
+                        price: 120,
+                        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 24,
+                        name: 'امریکانو',
+                        price: 100,
+                        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 25,
+                        name: 'کافه ماکیاتو',
+                        price: 130,
+                        img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 26,
+                        name: 'لاته',
+                        price: 140,
+                        img: 'https://images.unsplash.com/photo-1561882468-9110e5c16b58?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 27,
+                        name: 'کاپوچینو',
+                        price: 140,
+                        img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 28,
+                        name: 'موکا',
+                        price: 160,
+                        img: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 29,
+                        name: 'کارامل ماکیاتو',
+                        price: 170,
+                        img: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 30,
+                        name: 'آفوگاتو',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            },
+
+
+            {
+                category: '🫖 دمنوش‌ها',
+
+                items: [
+
+                    {
+                        id: 31,
+                        name: 'چای سیاه',
+                        price: 100,
+                        img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 32,
+                        name: 'چای سبز',
+                        price: 100,
+                        img: 'https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 33,
+                        name: 'دمنوش آویشن',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 34,
+                        name: 'چای کوهی بابونه',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 35,
+                        name: 'دمنوش گل گاوزبان',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 36,
+                        name: 'دمنوش لیمو زنجبیل',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 37,
+                        name: 'دمنوش آرامش',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            },
+
+
+            {
+                category: '🧊 ایس‌ها (نوشیدنی‌های سرد)',
+
+                items: [
+
+                    {
+                        id: 38,
+                        name: 'ایس امریکانو',
+                        price: 120,
+                        img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 39,
+                        name: 'ایس لاته',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 40,
+                        name: 'ایس موکا',
+                        price: 160,
+                        img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 41,
+                        name: 'ایس کارامل',
+                        price: 160,
+                        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 42,
+                        name: 'ایس شکلات',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 43,
+                        name: 'ایس نوتلا',
+                        price: 170,
+                        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 44,
+                        name: 'بلو اسکای اسموتی',
+                        price: 160,
+                        img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            },
+
+
+            {
+                category: '☕ نوشیدنی‌های گرم دیگر',
+
+                items: [
+
+                    {
+                        id: 45,
+                        name: 'هات چاکلت',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 46,
+                        name: 'چای کرک',
+                        price: 120,
+                        img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 47,
+                        name: 'سالسا',
+                        price: 130,
+                        img: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            },
+
+
+            {
+                category: '🍰 کیک و شیرینی‌ها',
+
+                items: [
+
+                    {
+                        id: 48,
+                        name: 'کیک شکلاتی',
+                        price: 180,
+                        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 49,
+                        name: 'چیزکیک',
+                        price: 180,
+                        img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 50,
+                        name: 'کرواسان',
+                        price: 150,
+                        img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=150&auto=format&fit=crop&q=80'
+                    },
+
+                    {
+                        id: 51,
+                        name: 'کیک کاراملی',
+                        price: 180,
+                        img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=150&auto=format&fit=crop&q=80'
+                    }
+
+                ]
+            }
+
+        ];
+
+
+        let cart = [];
+
+        let selectedTable = '۱';
+
+        let selectedSection = 'male';
+
+        let menuProducts = [];
+
+        let menuSettings = {};
+
+
+        function openTable(tableNum, button) {
+
+            const group =
+                button.closest('.table-group');
+
+
+            document
+                .querySelectorAll('.table-group')
+                .forEach(item => {
+
+                    if (item !== group) {
+                        item.classList.remove('open');
+                    }
+
+                });
+
+
+            group.classList.toggle('open');
+
+
+            document
+                .querySelectorAll('.table-main-btn')
+                .forEach(btn => {
+
+                    btn.classList.remove('active');
+
+                });
+
+
+            button.classList.add('active');
+        }
+
+
+        function setTable(tableNum, section, button) {
+
+            selectedTable = tableNum;
+
+            selectedSection = section;
+
+
+            const sectionName =
+                section === 'male'
+                    ? 'مردانه'
+                    : 'زنانه';
+
+
+            document.getElementById(
+                'selected-table-label'
+            ).innerText =
+                `میز ${tableNum} - ${sectionName}`;
+
+
+            const group =
+                button.closest('.table-group');
+
+
+            group
+                .querySelectorAll('.table-option-btn')
+                .forEach(btn => {
+
+                    btn.classList.remove('active');
+
+                });
+
+
+            button.classList.add('active');
+        }
+
+
+        function normalizeProduct(product) {
+
+            const id =
+                Number(product.id);
+
+
+            const settings =
+                menuSettings[String(id)] || {};
+
+
+            return {
+
+                id,
+
+                name: String(
+                    settings.name ||
+                    product.name ||
+                    'محصول بدون نام'
+                ),
+
+                price: Number(
+                    settings.price ??
+                    product.price ??
+                    0
+                ),
+
+                img: String(
+                    product.img ||
+                    product.image ||
+                    ''
+                ),
+
+                available:
+                    settings.available !== undefined
+                        ? Boolean(settings.available)
+                        : product.available !== false,
+
+                category: String(
+                    product.category ||
+                    'سایر'
+                )
+
+            };
+        }
+
+
+        function getAllProducts() {
+
+            const fixedProducts = [];
+
+
+            menuCategories.forEach(cat => {
+
+                cat.items.forEach(item => {
+
+                    const settings =
+                        menuSettings[String(item.id)] || {};
+
+
+                    fixedProducts.push({
+
+                        ...item,
+
+                        name:
+                            settings.name
+                                ? String(settings.name)
+                                : item.name,
+
+                        price:
+                            Number(
+                                settings.price ??
+                                item.price
+                            ),
+
+                        available:
+                            settings.available !== undefined
+                                ? Boolean(settings.available)
+                                : true,
+
+                        category:
+                            cat.category
+
+                    });
+
+                });
+
+            });
+
+
+            const newProducts =
+                menuProducts.map(
+                    normalizeProduct
+                );
+
+
+            return [
+                ...fixedProducts,
+                ...newProducts
+            ];
+        }
+
+
+        function findItem(itemId) {
+
+            const id =
+                Number(itemId);
+
+
+            const allProducts =
+                getAllProducts();
+
+
+            return allProducts.find(
+                item =>
+                    Number(item.id) === id
+            ) || null;
+        }
+
+
+        function escapeHtml(value) {
+
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+
+        function getProductImage(item) {
+
+            if (
+                item.img &&
+                item.img.trim() !== ''
+            ) {
+
+                return item.img;
+
+            }
+
+
+            return 'data:image/svg+xml;charset=UTF-8,' +
+                encodeURIComponent(`
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="150"
+                         height="150"
+                         viewBox="0 0 150 150">
+
+                        <rect width="150"
+                              height="150"
+                              fill="#222222"/>
+
+                        <circle cx="75"
+                                cy="60"
+                                r="25"
+                                fill="#d4af37"
+                                opacity="0.8"/>
+
+                        <path d="M35 120 Q75 85 115 120"
+                              fill="none"
+                              stroke="#d4af37"
+                              stroke-width="8"/>
+
+                        <text x="75"
+                              y="142"
+                              text-anchor="middle"
+                              font-size="12"
+                              fill="#ffffff"
+                              font-family="Arial">
+                            من و تو
+                        </text>
+
+                    </svg>
+
+                `);
+        }
+
+
+        function renderProductCard(item) {
+
+            const id =
+                Number(item.id);
+
+
+            const name =
+                escapeHtml(item.name);
+
+
+            const price =
+                Number(item.price || 0);
+
+
+            const image =
+                escapeHtml(
+                    getProductImage(item)
+                );
+
+
+            if (!item.available) {
+
+                return `
+
+                    <div class="menu-item"
+                         style="opacity:0.45;filter:grayscale(0.7);">
+
+                        <img
+                            src="${image}"
+                            alt="${name}"
+                            class="item-img"
+                        >
+
+                        <div class="item-info">
+
+                            <h4>${name}</h4>
+
+                            <p>ناموجود</p>
+
+                        </div>
+
+                        <button
+                            class="cute-switch-btn"
+                            disabled
+                            style="
+                                background:#555;
+                                color:#aaa;
+                                cursor:not-allowed;
+                                box-shadow:none;
+                            "
+                        >
+                            ناموجود
+                        </button>
+
+                    </div>
+
+                `;
+            }
+
+
+            return `
+
+                <div class="menu-item">
+
+                    <img
+                        src="${image}"
+                        alt="${name}"
+                        class="item-img"
+                    >
+
+                    <div class="item-info">
+
+                        <h4>${name}</h4>
+
+                        <p>${price} AFG</p>
+
+                    </div>
+
+                    <button
+                        class="cute-switch-btn"
+                        onclick="addToCart(${id})"
+                    >
+                        <span>افزودن</span>
+                        <span style="font-size:14px;">✨</span>
+                    </button>
+
+                </div>
+
+            `;
+        }
+
+
+        function loadMenu() {
+
+            const container =
+                document.getElementById(
+                    'menu-container'
+                );
+
+
+            let html = '';
+
+
+            menuCategories.forEach(cat => {
+
+                const visibleItems =
+                    cat.items.map(item => {
+
+                        const settings =
+                            menuSettings[
+                                String(item.id)
+                            ] || {};
+
+
+                        return {
+
+                            ...item,
+
+                            name:
+                                settings.name
+                                    ? String(settings.name)
+                                    : item.name,
+
+                            price:
+                                Number(
+                                    settings.price ??
+                                    item.price
+                                ),
+
+                            available:
+                                settings.available !== undefined
+                                    ? Boolean(settings.available)
+                                    : true
+
+                        };
+
+                    });
+
+
+                html += `
+
+                    <div class="category-title">
+                        ${escapeHtml(cat.category)}
+                    </div>
+
+                `;
+
+
+                html += `
+
+                    <div class="menu-grid">
+
+                `;
+
+
+                visibleItems.forEach(item => {
+
+                    html +=
+                        renderProductCard(item);
+
+                });
+
+
+                html += `
+
+                    </div>
+
+                `;
+
+            });
+
+
+            const groupedNewProducts = {};
+
+
+            menuProducts.forEach(product => {
+
+                const item =
+                    normalizeProduct(product);
+
+
+                const category =
+                    item.category || 'سایر';
+
+
+                if (
+                    !groupedNewProducts[category]
+                ) {
+
+                    groupedNewProducts[category] =
+                        [];
+
+                }
+
+
+                groupedNewProducts[category]
+                    .push(item);
+
+            });
+
+
+            Object.keys(
+                groupedNewProducts
+            ).forEach(category => {
+
+                html += `
+
+                    <div class="category-title">
+                        ➕ ${escapeHtml(category)}
+                    </div>
+
+                `;
+
+
+                html += `
+
+                    <div class="menu-grid">
+
+                `;
+
+
+                groupedNewProducts[category]
+                    .forEach(item => {
+
+                        html +=
+                            renderProductCard(item);
+
+                    });
+
+
+                html += `
+
+                    </div>
+
+                `;
+
+            });
+
+
+            container.innerHTML =
+                html;
+        }
+
+
+        async function loadMenuData(
+            showError = false
+        ) {
+
+            try {
+
+                const [
+                    settingsResponse,
+                    productsResponse
+                ] = await Promise.all([
+
+                    fetch(
+                        '/api/menu-settings',
+                        {
+                            cache: 'no-store'
+                        }
+                    ),
+
+                    fetch(
+                        '/api/menu-products',
+                        {
+                            cache: 'no-store'
+                        }
+                    )
+
+                ]);
+
+
+                if (!settingsResponse.ok) {
+
+                    throw new Error(
+                        'خطا در دریافت تنظیمات منو'
+                    );
+
+                }
+
+
+                const settingsData =
+                    await settingsResponse.json();
+
+
+                menuSettings =
+                    settingsData.settings || {};
+
+
+                if (productsResponse.ok) {
+
+                    const productsData =
+                        await productsResponse.json();
+
+
+                    menuProducts =
+                        Array.isArray(
+                            productsData.products
+                        )
+                            ? productsData.products
+                            : [];
+
+                } else {
+
+                    menuProducts = [];
+
+                }
+
+
+                loadMenu();
+
+                refreshCartFromMenu();
+
+                return true;
+
+            } catch (error) {
+
+                console.error(
+                    'خطا در دریافت منو:',
+                    error
+                );
+
+
+                if (showError) {
+
+                    alert(
+                        'ارتباط با سرور منو برقرار نشد.'
+                    );
+
+                }
+
+
+                loadMenu();
+
+                return false;
+            }
+        }
+
+
+        function refreshCartFromMenu() {
+
+            if (
+                !Array.isArray(cart) ||
+                cart.length === 0
+            ) {
+
+                updateCartUI();
+
+                return;
+            }
+
+
+            const validCart = [];
+
+
+            cart.forEach(cartItem => {
+
+                const freshItem =
+                    findItem(cartItem.id);
+
+
+                if (
+                    !freshItem ||
+                    !freshItem.available
+                ) {
+
+                    return;
+
+                }
+
+
+                validCart.push({
+
+                    id:
+                        freshItem.id,
+
+                    name:
+                        freshItem.name,
+
+                    price:
+                        Number(
+                            freshItem.price || 0
+                        ),
+
+                    img:
+                        freshItem.img || ''
+
+                });
+
+            });
+
+
+            cart =
+                validCart;
+
+
+            updateCartUI();
+        }
+
+
+        function addToCart(itemId) {
+            const item = findItem(itemId);
+            if (!item) {
+                alert('این محصول پیدا نشد.');
+                return;
+            }
+            if (!item.available) {
+                alert('این محصول فعلاً موجود نیست.');
+                return;
+            }
+
+            const existing = cart.find(c => String(c.id) === String(item.id));
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: Number(item.price || 0),
+                    quantity: 1,
+                    img: item.img || ''
+                });
+            }
+            updateCartUI();
+        }
+
+
+        function toggleCartPopup() {
+
+            const popup =
+                document.getElementById(
+                    'cart-popup'
+                );
+
+
+            popup.classList.toggle(
+                'active'
+            );
+        }
+
+
+        function updateCartUI() {
+
+            const container =
+                document.getElementById(
+                    'cart-items-container'
+                );
+
+
+            const totalElement =
+                document.getElementById(
+                    'cart-total'
+                );
+
+
+            const badge =
+                document.getElementById(
+                    'cart-badge'
+                );
+
+
+            badge.innerText = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+
+
+            if (cart.length === 0) {
+
+                container.innerHTML =
+                    '<p style="color:#777;text-align:center;margin:0;">خالی است</p>';
+
+
+                totalElement.innerHTML =
+                    '<span>مجموع:</span><span>۰ AFG</span>';
+
+
+                return;
+            }
+
+
+            container.innerHTML =
+                '';
+
+
+            let total = 0;
+
+
+            cart.forEach(
+                (cartItem, index) => {
+
+                    total +=
+                        Number(
+                            cartItem.price || 0
+                        );
+
+
+                    const row =
+                        document.createElement(
+                            'div'
+                        );
+
+
+                    row.style.cssText =
+                        'display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;border-bottom:1px dashed #333;padding-bottom:3px;gap:6px;';
+
+
+                    const nameSpan =
+                        document.createElement(
+                            'span'
+                        );
+
+
+                    nameSpan.textContent =
+                        cartItem.name;
+
+
+                    const priceBox =
+                        document.createElement(
+                            'span'
+                        );
+
+
+                    priceBox.textContent =
+                        `${cartItem.price} `;
+
+
+                    const removeBtn =
+                        document.createElement(
+                            'button'
+                        );
+
+
+                    removeBtn.textContent =
+                        '✖';
+
+
+                    removeBtn.style.cssText =
+                        'background:#c0392b;color:#fff;border:none;padding:1px 4px;border-radius:3px;cursor:pointer;font-size:9px;';
+
+
+                    removeBtn.onclick =
+                        () =>
+                            removeFromCart(
+                                index
+                            );
+
+
+                    priceBox.appendChild(
+                        removeBtn
+                    );
+
+
+                    row.appendChild(
+                        nameSpan
+                    );
+
+
+                    row.appendChild(
+                        priceBox
+                    );
+
+
+                    container.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+
+            totalElement.innerHTML =
+                `<span>مجموع:</span><span>${total} AFG</span>`;
+        }
+
+
+        function removeFromCart(index) {
+
+            cart.splice(
+                index,
+                1
+            );
+
+
+            updateCartUI();
+        }
+
+
+        function clearCart() {
+
+            if (cart.length === 0) {
+                return;
+            }
+
+
+            if (
+                confirm(
+                    'آیا می‌خواهید سبد سفارش را لغو و خالی کنید؟'
+                )
+            ) {
+
+                cart = [];
+
+
+                updateCartUI();
+
+
+                document
+                    .getElementById(
+                        'cart-popup'
+                    )
+                    .classList
+                    .remove(
+                        'active'
+                    );
+            }
+        }
+
+
+        async function submitOrder() {
+
+            if (cart.length === 0) {
+
+                alert(
+                    'سبد خرید شما خالی است!'
+                );
+
+                return;
+            }
+
+
+            const menuLoaded =
+                await loadMenuData(false);
+
+
+            if (!menuLoaded) {
+
+                alert(
+                    'ارتباط با سرور برقرار نشد. سفارش ثبت نشد.'
+                );
+
+                return;
+            }
+
+
+            if (cart.length === 0) {
+
+                alert(
+                    'یکی از محصولات سفارش شما دیگر موجود نیست.'
+                );
+
+                return;
+            }
+
+
+            const freshCart = [];
+
+            const unavailableItems = [];
+
+
+            cart.forEach(cartItem => {
+
+                const freshItem =
+                    findItem(
+                        cartItem.id
+                    );
+
+
+                if (
+                    !freshItem ||
+                    !freshItem.available
+                ) {
+
+                    unavailableItems.push(
+                        cartItem.name
+                    );
+
+                    return;
+                }
+
+
+                freshCart.push({
+
+                    id:
+                        freshItem.id,
+
+                    name:
+                        freshItem.name,
+
+                    price:
+                        Number(
+                            freshItem.price || 0
+                        ),
+
+                    img:
+                        freshItem.img || ''
+
+                });
+
+            });
+
+
+            if (
+                unavailableItems.length > 0
+            ) {
+
+                cart =
+                    freshCart;
+
+
+                updateCartUI();
+
+
+                alert(
+                    `این محصول دیگر موجود نیست و از سبد حذف شد:\n${unavailableItems.join('\n')}`
+                );
+
+
+                if (cart.length === 0) {
+                    return;
+                }
+
+            } else {
+
+                cart =
+                    freshCart;
+
+
+                updateCartUI();
+
+            }
+
+
+            const totalAmount =
+                cart.reduce(
+                    (sum, item) =>
+                        sum +
+                        Number(
+                            item.price || 0
+                        ),
+                    0
+                );
+
+
+            const orderData = {
+
+                table:
+                    selectedTable,
+
+                section:
+                    selectedSection,
+
+                items: cart.map(item => ({
+                        id: item.id,
+                        name: item.name,
+                        price: Number(item.price || 0),
+                        quantity: Math.max(1, parseInt(item.quantity, 10) || 1),
+                        img: item.img || ''
+                    })),
+
+                total:
+                    totalAmount
+
+            };
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        '/api/orders',
+                        {
+
+                            method:
+                                'POST',
+
+                            headers: {
+
+                                'Content-Type':
+                                    'application/json'
+
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    orderData
+                                )
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (data.success) {
+
+                    const sectionName =
+                        selectedSection === 'male'
+                            ? 'مردانه'
+                            : 'زنانه';
+
+
+                    alert(
+                        `سفارش میز ${selectedTable} - ${sectionName} با موفقیت به باریستا ارسال شد! ✅`
+                    );
+
+
+                    cart = [];
+
+
+                    updateCartUI();
+
+
+                    document
+                        .getElementById(
+                            'cart-popup'
+                        )
+                        .classList
+                        .remove(
+                            'active'
+                        );
+
+                } else {
+
+                    alert(
+                        data.error ||
+                        'خطا در ثبت سفارش.'
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    'Error:',
+                    error
+                );
+
+
+                alert(
+                    'خطا در ارتباط با سرور.'
+                );
+
+            }
+        }
+
+
+        loadMenuData(true);
+
+
+        setInterval(
+            () => {
+
+                loadMenuData(false);
+
+            },
+            10000
+        );
+
+    </script>
+
+</body>
+</html>

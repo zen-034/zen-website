@@ -112,6 +112,7 @@ window.ZEN_DATA = {
           },
           image: "",
           plan: "ultra",
+          tags: ["reel", "vertical", "talking"],
           video: "media/editors/reel-05.mp4",
           websiteUrl: ""
         },
@@ -125,6 +126,7 @@ window.ZEN_DATA = {
           },
           image: "",
           plan: "ultra",
+          tags: ["talking", "vertical", "reel"],
           video: "media/editors/reel-07.mp4",
           websiteUrl: ""
         },
@@ -138,6 +140,7 @@ window.ZEN_DATA = {
           },
           image: "",
           plan: "max",
+          tags: ["talking", "vertical", "reel"],
           video: "media/editors/reel-04.mp4",
           websiteUrl: ""
         },
@@ -151,6 +154,7 @@ window.ZEN_DATA = {
           },
           image: "",
           plan: "pro",
+          tags: ["reel", "vertical", "captions", "motion"],
           video: "media/editors/reel-06.mp4",
           websiteUrl: ""
         },
@@ -164,6 +168,7 @@ window.ZEN_DATA = {
           },
           image: "",
           plan: "max",
+          tags: ["reel", "vertical", "color"],
           video: "media/editors/reel-02.mp4",
           websiteUrl: ""
         },
@@ -177,6 +182,7 @@ window.ZEN_DATA = {
           },
           image: "",
           plan: "max",
+          tags: ["reel", "vertical", "color"],
           video: "media/editors/reel-03.mp4",
           websiteUrl: ""
         },
@@ -190,6 +196,7 @@ window.ZEN_DATA = {
           },
           image: "",
           plan: "pro",
+          tags: ["reel", "vertical", "color"],
           video: "media/editors/reel-01.mp4",
           websiteUrl: ""
         }
@@ -244,6 +251,20 @@ window.ZEN_DATA = {
       ],
       projects: [
         {
+          category: { fa: "وب‌اپ سفارش‌گیری", ps: "د فرمایش ویب اپ", en: "Ordering Web App" },
+          title: { fa: "منوی سه‌بعدی کافه من و تو", ps: "د «من و تو» کافې درې بعدي مینو", en: "Man o To Café 3D Menu" },
+          description: {
+            fa: "منوی دیجیتال کافه با جلوه‌ی سه‌بعدی؛ مشتری از روی میز سفارش می‌دهد و سفارش مستقیم به پنل باریستا می‌رسد.",
+            ps: "د کافې ډیجیټل مینو له درې بعدي اغېز سره؛ پېرودونکی له مېز څخه فرمایش ورکوي او فرمایش مستقیم د باریسټا پینل ته رسېږي.",
+            en: "A digital café menu with 3D effects: guests order from their table and orders go straight to the barista panel."
+          },
+          image: "",
+          tags: ["webapp", "responsive", "threeD"],
+          video: "",
+          demo: "media/developers/manoto-cafe/index.html",
+          websiteUrl: ""
+        },
+        {
           category: { fa: "طراحی وب‌سایت", ps: "د ویب ډیزاین", en: "Web Design" },
           title: { fa: "وب‌سایت مدرن و ریسپانسیو", ps: "عصري او ریسپانسیو ویب پاڼه", en: "Modern Responsive Websites" },
           description: {
@@ -252,9 +273,10 @@ window.ZEN_DATA = {
             en: "Fast, clean pages built with HTML, CSS, and JavaScript — mobile-friendly and ready to launch."
           },
           image: "",
+          tags: ["responsive"],
           video: "",
-          websiteUrl: "https://github.com/zen-034/zen-website",
-          linkLabel: { fa: "مشاهده در گیت‌هاب ↗", ps: "په ګیټ هب کې یې وګورئ ↗", en: "View on GitHub ↗" }
+          demo: "",
+          websiteUrl: ""
         },
         {
           category: { fa: "برنامه‌نویسی", ps: "پروګرام جوړونه", en: "Development" },
@@ -265,6 +287,7 @@ window.ZEN_DATA = {
             en: "Back-end logic, service integrations, and interactive web tools built for your business."
           },
           image: "",
+          tags: ["api", "webapp"],
           video: "",
           websiteUrl: ""
         }
@@ -308,7 +331,60 @@ window.ZEN_DATA = {
     }
   ],
 
-  // تعرفه‌ها: سه پکیج Pro، Max و Ultra. همه‌ی مبالغ به دلار آمریکا ($) است.
+  // برچسب‌های قالب خروجی. در هر پروژه با tags: ["reel", "vertical"] استفاده می‌شوند.
+  formatTags: {
+    reel: { fa: "ریلز", ps: "ریلز", en: "Reels" },
+    vertical: { fa: "عمودی ۹:۱۶", ps: "عمودي ۹:۱۶", en: "Vertical 9:16" },
+    color: { fa: "اصلاح رنگ", ps: "د رنګ سمون", en: "Color grade" },
+    captions: { fa: "زیرنویس", ps: "سب ټایټل", en: "Captions" },
+    motion: { fa: "موشن‌گرافیک", ps: "موشن ګرافیک", en: "Motion graphics" },
+    talking: { fa: "صحبت جلوی دوربین", ps: "د کمرې مخې ته خبرې", en: "Talking head" },
+    responsive: { fa: "وب ریسپانسیو", ps: "ریسپانسیو ویب", en: "Responsive web" },
+    webapp: { fa: "وب‌اپ", ps: "ویب اپ", en: "Web app" },
+    threeD: { fa: "سه‌بعدی", ps: "درې بعدي", en: "3D" },
+    api: { fa: "API و بک‌اند", ps: "API او بک اېنډ", en: "API & back-end" }
+  },
+
+  // پرسش‌های رایج
+  faq: [
+    {
+      q: { fa: "تحویل پروژه چقدر طول می‌کشد؟", ps: "د پروژې سپارل څومره وخت نیسي؟", en: "How long does delivery take?" },
+      a: {
+        fa: "زمان تحویل به اندازه‌ی پروژه بستگی دارد. در گفتگوی اول نیازتان را بررسی می‌کنیم و پیش از شروع کار، زمان‌بندی دقیق و قیمت نهایی را مشخص می‌کنیم.",
+        ps: "د سپارلو وخت د پروژې په اندازې پورې اړه لري. په لومړۍ خبرې کې ستاسو اړتیا ګورو او د کار له پیله مخکې دقیق مهالوېش او وروستۍ بیه ټاکو.",
+        en: "It depends on the size of the project. We review your needs in the first conversation and set an exact timeline and final price before any work begins."
+      }
+    },
+    {
+      q: { fa: "اصلاحات چطور انجام می‌شود؟", ps: "سمونونه څنګه کېږي؟", en: "How do revisions work?" },
+      a: {
+        fa: "پس از آماده شدن نسخه‌ی اول، آن را برای بازبینی برایتان می‌فرستیم. نظرها و اصلاحات‌تان را اعمال می‌کنیم و سپس فایل نهایی را تحویل می‌دهیم یا وب‌سایت را منتشر می‌کنیم.",
+        ps: "کله چې لومړۍ نسخه چمتو شي، د کتنې لپاره یې تاسو ته لېږو. ستاسو نظرونه او سمونونه پلي کوو او بیا وروستۍ فایل سپارو یا ویب پاڼه خپروو.",
+        en: "Once the first version is ready, we send it to you for review. We apply your notes and changes, then deliver the final file or launch the website."
+      }
+    },
+    {
+      q: { fa: "هاست و دامین بر عهده‌ی کیست؟", ps: "هاسټ او ډومین د چا په غاړه دی؟", en: "Who handles hosting and domain?" },
+      a: {
+        fa: "در هر سه پکیج، تهیه و تمدید هاست و دامین بر عهده‌ی مشتری است و هزینه‌ی آن جدا از قیمت پکیج حساب می‌شود. پس از تهیه، وب‌سایت را روی آن منتشر می‌کنیم.",
+        ps: "په درې واړو کڅوړو کې د هاسټ او ډومین برابرول او نوي کول د پېرودونکي په غاړه دي او لګښت یې د کڅوړې له بیې جلا دی. وروسته له برابرولو، ویب پاڼه پرې خپروو.",
+        en: "In all three plans, buying and renewing hosting and a domain is the client's responsibility, and its cost is separate from the plan price. Once it is ready, we launch the website on it."
+      }
+    },
+    {
+      q: { fa: "قیمت پکیج‌ها ماهانه است؟", ps: "د کڅوړو بیه میاشتنۍ ده؟", en: "Are plan prices monthly?" },
+      a: {
+        fa: "بله. قیمت هر پکیج ماهانه و به دلار آمریکا است و دو بخش جدا دارد: تولید محتوا، ادیت و فیلم‌برداری، و وب‌سایت.",
+        ps: "هو. د هرې کڅوړې بیه میاشتنۍ او په امریکايي ډالرو ده او دوه جلا برخې لري: د منځپانګې جوړول، ایډیټ او فلم اخیستل، او ویب پاڼه.",
+        en: "Yes. Each plan is priced monthly in US dollars and has two separate parts: content production, editing and filming, and the website."
+      }
+    }
+  ],
+
+  // نمونه‌ی وب‌سایت یا وب‌اپ: پوشه‌ی پروژه را در media/developers بگذارید و در پروژه بنویسید
+  // demo: "media/developers/نام-پوشه/index.html" تا داخل خود سایت، با اسکرول، نمایش داده شود.
+
+  // تعرفه‌ها: سه پکیج Pro، Max و Ultra. همه‌ی مبالغ ماهانه و به دلار آمریکا ($) است.
   // parts: بخش‌های قیمت هر پکیج؛ amount عدد به دلار است و جمع کل خودکار حساب می‌شود.
   // note: true یعنی آن مورد به‌صورت تذکر برجسته نشان داده می‌شود.
   // featured: true کارت را به‌عنوان «پیشنهادی» برجسته می‌کند.
@@ -326,6 +402,7 @@ window.ZEN_DATA = {
       name: { fa: "Pro", ps: "Pro", en: "Pro" },
       tagline: { fa: "شروعی حرفه‌ای برای حضور آنلاین.", ps: "د آنلاین شتون لپاره مسلکي پیل.", en: "A professional start online." },
       featured: false,
+      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/ month" },
       parts: [
         { label: { fa: "تولید محتوا، ادیت و فیلم‌برداری", ps: "د منځپانګې جوړول، ایډیټ او فلم اخیستل", en: "Content production, editing & filming" }, amount: 230 },
         { label: { fa: "وب‌سایت (مجزا)", ps: "ویب پاڼه (جلا)", en: "Website (separate)" }, amount: 109 }
@@ -350,6 +427,7 @@ window.ZEN_DATA = {
       name: { fa: "Max", ps: "Max", en: "Max" },
       tagline: { fa: "محتوای بیشتر، سه زبان و وب‌سایت با برند.", ps: "ډېره منځپانګه، درې ژبې او له برنډ سره ویب پاڼه.", en: "More content, three languages, and a branded website." },
       featured: true,
+      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/ month" },
       parts: [
         { label: { fa: "تجهیزات، ادیت و فیلم‌برداری", ps: "تجهیزات، ایډیټ او فلم اخیستل", en: "Equipment, editing & filming" }, amount: 390 },
         { label: { fa: "وب‌سایت (مجزا)", ps: "ویب پاڼه (جلا)", en: "Website (separate)" }, amount: 139 }
@@ -374,6 +452,7 @@ window.ZEN_DATA = {
       name: { fa: "Ultra", ps: "Ultra", en: "Ultra" },
       tagline: { fa: "استودیو، تیم کامل و وب‌سایت سه‌بعدی.", ps: "سټوډیو، بشپړ ټیم او درې بعدي ویب پاڼه.", en: "A studio, a full crew, and a 3D website." },
       featured: false,
+      unit: { fa: "ماهانه", ps: "میاشتنی", en: "/ month" },
       parts: [
         { label: { fa: "تجهیزات، ادیت و فیلم‌برداری", ps: "تجهیزات، ایډیټ او فلم اخیستل", en: "Equipment, editing & filming" }, amount: 800 },
         { label: { fa: "وب‌سایت (مجزا)", ps: "ویب پاڼه (جلا)", en: "Website (separate)" }, amount: 289 }
